@@ -4,7 +4,57 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>AquaLab — Gestionale Acquariofilia & Monitoraggio Parametri</title>
+import { initializeApp } from 'firebase/app';
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from 'firebase/auth';
 
+const firebaseConfig = {
+  // Configura qui le tue credenziali Firebase
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+// Chiamo questa funzione da una semplice interfaccia di login
+export function effettuaAccesso(email, password) {
+  signInWithEmailAndPassword(auth, email, password)
+    .then((userCredential) => {
+      console.log("Accesso consentito!", userCredential.user.uid);
+    })
+    .catch((error) => console.error("Accesso negato:", error.message));
+}
+
+// Controlla lo stato dell'utente e mostra i contenuti solo se sei tu
+onAuthStateChanged(auth, (user) => {
+  const areaPrivata = document.getElementById('area-privata');
+  const schermataLogin = document.getElementById('login-box');
+
+  if (user && user.uid === "IL_TUO_UID_UNICO") {
+    areaPrivata.style.display = 'block'; // Mostra l'app
+    schermataLogin.style.display = 'none'; // Nascondi il login
+  } else {
+    areaPrivata.style.display = 'none';
+    schermataLogin.style.display = 'block'; // Richiedi l'accesso
+  }
+});
+
+    <!-- Schermata di Login (visibile all'inizio) -->
+    <div id="login-box">
+        <h2>Area Riservata</h2>
+        <input type="email" id="email" placeholder="Email">
+        <input type="password" id="password" placeholder="Password">
+        <button id="btn-login">Accedi</button>
+    </div>
+
+    <!-- Area Privata (nascosta all'inizio) -->
+    <div id="area-privata" style="display: none;">
+        <h2>Benvenuto nel tuo Acquario Privato!</h2>
+        <!-- Qui va il contenuto segreto della tua app -->
+    </div>
+
+    <!-- Collega il tuo file JS indicando type="module" -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
   <!-- PWA & iOS Home Screen Support -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
