@@ -1324,6 +1324,9 @@
     async function persistState(skipCloud = false) {
       if (!state) return;
       state.updatedAt = Date.now();
+      const cleanState = JSON.parse(JSON.stringify(state));
+      state = cleanState;
+
       try {
         localStorage.setItem(LOCAL_STATE_KEY, JSON.stringify(state));
       } catch (e) {
@@ -1336,13 +1339,14 @@
           const ref = doc(db, 'tanks', roomCode);
           await setDoc(ref, {
             payload: JSON.stringify(state),
-            updatedAt: state.updatedAt,
-            updatedBy: currentUser ? currentUser.uid : 'client'
+            updatedAt: Number(state.updatedAt) || Date.now(),
+            updatedBy: currentUser && currentUser.uid ? String(currentUser.uid) : 'client'
           });
           setSyncIndicator(true, 'Sincronizzato ora');
         } catch (err) {
           console.error('Errore sync cloud:', err);
           setSyncIndicator(false, 'Errore cloud (salvato in locale)');
+          throw err;
         }
       }
     }
@@ -1372,8 +1376,8 @@
         if (!snap.exists() && state) {
           await setDoc(ref, {
             payload: JSON.stringify(state),
-            updatedAt: state.updatedAt || Date.now(),
-            updatedBy: currentUser ? currentUser.uid : 'client'
+            updatedAt: Number(state.updatedAt) || Date.now(),
+            updatedBy: currentUser && currentUser.uid ? String(currentUser.uid) : 'client'
           });
         }
       } catch (err) {
@@ -1415,22 +1419,55 @@
     // =========================================================
     window.handleCreateNewTank = async function(e) {
       e.preventDefault();
-      const name = document.getElementById('wizTankName').value.trim();
-      const netLiters = Number(document.getElementById('wizNetLiters').value);
-      const grossLiters = document.getElementById('wizGrossLiters').value;
-      const startDate = document.getElementById('wizStartDate').value;
-      const dimensions = document.getElementById('wizDimensions').value.trim();
-      const management = document.getElementById('wizManagementType').value;
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Creazione in corso...';
+      }
 
-      const roomCode = generateRoomCode();
-      localStorage.setItem(ACTIVE_ROOM_KEY, roomCode);
+      try {
+        const name = document.getElementById('wizTankName').value.trim();
+        const netLiters = Number(document.getElementById('wizNetLiters').value);
+        const grossRaw = document.getElementById('wizGrossLiters').value.trim();
+        const grossLiters = grossRaw !== '' ? Number(grossRaw) : null;
+        const startDate = document.getElementById('wizStartDate').value || new Date().toISOString().split('T')[0];
+        const dimensions = document.getElementById('wizDimensions').value.trim();
+        const management = document.getElementById('wizManagementType').value;
 
-      state = buildEmptyTankState({ name, netLiters, grossLiters, startDate, dimensions, management });
-      await persistState();
+        if (!name || !Number.isFinite(netLiters) || netLiters <= 0) {
+          showToast('Inserisci un nome vasca e litri netti validi (> 0).', 'error');
+          return;
+        }
 
-      showMainShell();
-      if (db) attachRoomListener(roomCode);
-      showToast(`Vasca "${name}" creata! Codice sync: ${roomCode}`, 'success');
+        const roomCode = generateRoomCode();
+        localStorage.setItem(ACTIVE_ROOM_KEY, roomCode);
+
+        state = buildEmptyTankState({
+          name,
+          netLiters,
+          grossLiters,
+          startDate,
+          dimensions,
+          management
+        });
+
+        // Salva subito in locale e mostra l'app così non resta mai bloccata
+        localStorage.setItem(LOCAL_STATE_KEY, JSON.stringify(state));
+        showMainShell();
+
+        // Sincronizza su Firestore senza bloccare l'interfaccia
+        await persistState();
+        if (db) attachRoomListener(roomCode);
+        showToast(`Vasca "${name}" creata! Codice sync: ${roomCode}`, 'success');
+      } catch (err) {
+        console.error('Errore in handleCreateNewTank:', err);
+        showToast(`Vasca salvata in locale, ma errore cloud: ${err.message || err}`, 'error');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Crea Vasca Vuota e Inizia →';
+        }
+      }
     };
 
     window.handleJoinExistingTank = async function(e) {
