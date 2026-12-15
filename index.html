@@ -2821,8 +2821,13 @@
       if (confirmAction) confirmAction();
       document.getElementById('confirmCancelBtn').click();
     };
-    persistState() onSnapshot(docRef, (snapshot) => {
-  // codice che aggiorna l'interfaccia
+    persistState();
+
+onSnapshot(docRef, (snapshot) => {
+  if (snapshot.exists()) {
+    const data = snapshot.data();
+    // aggiorna l'interfaccia senza resettare i form
+  }
 });
   </script>
 </body>
