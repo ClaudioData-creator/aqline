@@ -1079,8 +1079,8 @@
     const LOCAL_STATE_KEY = 'aqualab_precision_state_v1';
     const ACTIVE_ROOM_KEY = 'aqualab_active_room_code_v1';
 
-    // Sostituisci "IL_TUO_UID_UNICO" con il tuo UID copiato da Firebase Authentication -> Users
-    const ALLOWED_UID = "IL_TUO_UID_UNICO";
+    // UID autorizzato da Firebase Authentication -> Users
+    const ALLOWED_UID = "WgLD7oznm5bem5qTDTbYCqkdnLp2";
 
     const USER_FIREBASE_CONFIG = {
       apiKey: "AIzaSyDGUYGfPFcqv29XaMjiNoj1j9PHH4ELTO4",
@@ -1198,17 +1198,13 @@
       const schermataLogin = document.getElementById('login-box');
       const errBox = document.getElementById('loginErrorBox');
 
-      if (user && (ALLOWED_UID === "IL_TUO_UID_UNICO" || user.uid === ALLOWED_UID)) {
+      if (user && user.uid === ALLOWED_UID) {
         currentUser = user;
         schermataLogin.classList.add('hidden');
         areaPrivata.classList.remove('hidden');
 
         const uidEl = document.getElementById('cloudUidDisplay');
         if (uidEl) uidEl.textContent = user.uid;
-
-        if (ALLOWED_UID === "IL_TUO_UID_UNICO") {
-          showToast(`Connesso! Il tuo UID è: ${user.uid} (incollalo in ALLOWED_UID per bloccare altri utenti)`, 'info');
-        }
 
         if (!appInitialized) {
           appInitialized = true;
@@ -1363,6 +1359,7 @@
         }
       } catch (err) {
         console.error('Errore creazione stanza cloud:', err);
+        setSyncIndicator(false, 'Errore permessi Firestore');
       }
 
       unsubscribeRoom = onSnapshot(
@@ -1376,9 +1373,14 @@
                 const localUid = currentUser ? currentUser.uid : 'client';
                 if (!state || remote.updatedAt > state.updatedAt || data.updatedBy !== localUid) {
                   isRemoteApplying = true;
+                  const wasHidden = document.getElementById('mainAppShell').classList.contains('hidden');
                   state = remote;
                   localStorage.setItem(LOCAL_STATE_KEY, JSON.stringify(state));
-                  showMainShell();
+                  if (wasHidden) {
+                    showMainShell();
+                  } else {
+                    renderApp();
+                  }
                   isRemoteApplying = false;
                 }
                 setSyncIndicator(true, 'Sincronizzato in tempo reale');
@@ -1386,11 +1388,13 @@
                 console.error('Errore parsing cloud:', e);
               }
             }
+          } else {
+            setSyncIndicator(true, 'Connesso (in attesa primo salvataggio)');
           }
         },
         (error) => {
           console.error('onSnapshot error:', error);
-          setSyncIndicator(false, 'Connessione persa');
+          setSyncIndicator(false, 'Errore connessione Firestore');
         }
       );
     }
@@ -2821,36 +2825,6 @@
       if (confirmAction) confirmAction();
       document.getElementById('confirmCancelBtn').click();
     };
-    persistState();
-
-onSnapshot(docRef, (snapshot) => {
-  if (!snapshot.exists()) {
-    // Documento non ancora creato su Firestore: aggiorna solo lo stato visivo senza bloccarlo su "Connessione..."
-    setSyncStatus("Pronto (in attesa del primo salvataggio)", "ok");
-    return;
-  }
-
-  const remote = snapshot.data();
-
-  // Evita loop se la modifica arriva già da questo stesso dispositivo/salvataggio appena fatto
-  if (remote.updatedBy === localUid && remote.updatedAt === state.updatedAt) {
-    setSyncStatus("Cloud Sincronizzato", "ok");
-    return;
-  }
-
-  state = {
-    ...state,
-    ...remote,
-    updatedAt: remote.updatedAt || Date.now()
-  };
-
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  setSyncStatus("Cloud Sincronizzato", "ok");
-  renderApp();
-}, (err) => {
-  console.error("Errore onSnapshot Firestore:", err);
-  setSyncStatus("Errore cloud (salvato in locale)", "warn");
-});
   </script>
 </body>
 </html>
