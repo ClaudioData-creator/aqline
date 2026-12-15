@@ -73,7 +73,7 @@
   <!-- Toast Notifiche di Sistema -->
   <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-  <!-- Modale Conferma Personalizzata (al posto di alert/confirm) -->
+  <!-- Modale Conferma Personalizzata -->
   <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
     <div class="bg-white rounded-2xl p-6 max-w-md w-full border border-slate-200 shadow-2xl">
       <h3 id="confirmTitle" class="text-lg font-bold text-slate-900 mb-2">Conferma</h3>
@@ -122,7 +122,7 @@
        ========================================================= -->
   <div id="area-privata" class="hidden flex-1 flex flex-col">
 
-    <!-- SCHERMATA DI BENVENUTO / WIZARD PRIMO AVVIO (VASCA VUOTA) -->
+    <!-- SCHERMATA DI BENVENUTO / WIZARD PRIMO AVVIO -->
     <div id="welcomeScreen" class="hidden min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-50 via-teal-50/40 to-slate-100">
       <div class="max-w-3xl w-full space-y-6">
         <div class="flex justify-end">
@@ -195,7 +195,7 @@
             </form>
           </div>
 
-          <!-- Card 2: Collega Vasca Esistente (Multi-Dispositivo) -->
+          <!-- Card 2: Collega Vasca Esistente -->
           <div class="lab-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
             <div class="space-y-4">
               <div class="flex items-center gap-2.5">
@@ -238,7 +238,6 @@
       <!-- Header Fisso -->
       <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-          <!-- Identità Vasca -->
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-xs">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -255,15 +254,13 @@
             </div>
           </div>
 
-          <!-- Barra Stato Cloud & Azioni Rapide -->
           <div class="flex items-center gap-2 flex-wrap">
-            <!-- Pill Sincronizzazione + Copia Rapida Codice -->
             <div class="flex items-center rounded-xl border border-slate-200 bg-slate-50 p-1">
               <div class="flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-slate-700">
                 <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
                 <span id="syncStatusLabel">Connessione...</span>
               </div>
-              <button onclick="copySyncCode()" id="headerSyncCodeBtn" title="Clicca per copiare il Codice Vasca e collegare altri dispositivi" class="px-2.5 py-1 rounded-lg bg-white hover:bg-brand-50 border border-slate-200 text-xs font-mono font-bold text-brand-700 transition">
+              <button onclick="copySyncCode()" id="headerSyncCodeBtn" title="Clicca per copiare il Codice Vasca" class="px-2.5 py-1 rounded-lg bg-white hover:bg-brand-50 border border-slate-200 text-xs font-mono font-bold text-brand-700 transition">
                 AQUA-XXXX
               </button>
             </div>
@@ -285,7 +282,6 @@
           </div>
         </div>
 
-        <!-- Navigazione Tab -->
         <nav class="max-w-7xl mx-auto px-4 pb-2.5 overflow-x-auto">
           <div class="flex items-center gap-1.5 min-w-max">
             <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-pill active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
@@ -311,17 +307,11 @@
       <!-- CONTENUTO PRINCIPALE -->
       <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
 
-        <!-- =========================================================
-             TAB 1: DASHBOARD & GRAFICI
-             ========================================================= -->
+        <!-- TAB 1: DASHBOARD & GRAFICI -->
         <section id="tab-dashboard" class="space-y-6">
-
-          <!-- Avvisi Intelligenti (Incompatibilità Fauna/Flora/Hardscape/Litri) -->
           <div id="smartAlertsBox" class="hidden space-y-2"></div>
 
-          <!-- KPI Superiore (4 Card) -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <!-- Indice Salute -->
             <div class="lab-card rounded-2xl p-5">
               <div class="flex items-center justify-between mb-2">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Indice Salute</span>
@@ -337,7 +327,6 @@
               <p class="text-[11px] text-slate-500 mt-2">Valutato sui range target attivi</p>
             </div>
 
-            <!-- Stato Maturazione -->
             <div class="lab-card rounded-2xl p-5">
               <div class="flex items-center justify-between mb-2">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Maturazione</span>
@@ -352,7 +341,6 @@
               <p id="kpiCycleSub" class="text-[11px] text-slate-500 mt-2">Ciclo azoto standard: 30 giorni</p>
             </div>
 
-            <!-- Ultima Misurazione -->
             <div class="lab-card rounded-2xl p-5">
               <div class="flex items-center justify-between mb-2">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Ultimo Test</span>
@@ -375,7 +363,6 @@
               <p id="kpiLastExtra" class="text-[11px] font-mono text-slate-500 mt-2">GH: -- • KH: -- • NO₃: --</p>
             </div>
 
-            <!-- Prossima Attività -->
             <div class="lab-card rounded-2xl p-5 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between mb-2">
@@ -390,7 +377,6 @@
             </div>
           </div>
 
-          <!-- VALORI IDEALI (CALCOLATI DINAMICAMENTE + MODIFICABILI A MANO) -->
           <div class="lab-card rounded-2xl p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -417,7 +403,6 @@
 
             <div id="targetCardsGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5"></div>
 
-            <!-- Pannello Espandibile Modifica Manuale Valori Ideali -->
             <div id="manualTargetsEditor" class="hidden pt-4 border-t border-slate-200">
               <form onsubmit="saveManualTargets(event)" class="space-y-4">
                 <p class="text-xs text-slate-600">
@@ -485,7 +470,6 @@
             </div>
           </div>
 
-          <!-- GRAFICO GENERALE ANDAMENTO ACQUARIO (SOLO MEDIA) -->
           <div class="lab-card rounded-2xl p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -510,7 +494,6 @@
             </div>
           </div>
 
-          <!-- GRAFICI SINGOLI PER OGNI PARAMETRO -->
           <div class="space-y-3">
             <div class="flex items-center justify-between">
               <h2 class="text-base sm:text-lg font-bold text-slate-900">Grafici Singoli per Parametro</h2>
@@ -585,9 +568,7 @@
           </div>
         </section>
 
-        <!-- =========================================================
-             TAB 2: TEST ACQUA (REGISTRAZIONE & STORICO)
-             ========================================================= -->
+        <!-- TAB 2: TEST ACQUA -->
         <section id="tab-tests" class="hidden space-y-6">
           <div class="lab-card rounded-2xl p-5 sm:p-6">
             <div class="flex items-center justify-between mb-4">
@@ -703,9 +684,7 @@
           </div>
         </section>
 
-        <!-- =========================================================
-             TAB 3: DIARIO INTERVENTI & CALCOLATORI UTILI
-             ========================================================= -->
+        <!-- TAB 3: DIARIO INTERVENTI & CALCOLATORI UTILI -->
         <section id="tab-maintenance" class="hidden space-y-6">
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div class="lg:col-span-2 space-y-5">
@@ -797,9 +776,7 @@
           </div>
         </section>
 
-        <!-- =========================================================
-             TAB 4: ALLESTIMENTO, FAUNA, FLORA & HARDSCAPE
-             ========================================================= -->
+        <!-- TAB 4: ALLESTIMENTO, FAUNA, FLORA & HARDSCAPE -->
         <section id="tab-setup" class="hidden space-y-6">
           <div class="lab-card rounded-2xl p-5 sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -951,13 +928,13 @@
             <div class="lab-card rounded-2xl p-5 space-y-4">
               <div>
                 <h2 class="text-base font-bold text-slate-900">Flora (Piante Acquatiche)</h2>
-                <p class="text-xs text-slate-500">Spunta le piante inserite o aggiungine di nuove.</p>
+                <p class="text-xs text-slate-500">Spunta tutte le piante presenti in vasca o aggiungine altre su misura.</p>
               </div>
-              <div id="plantsCatalogList" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+              <div id="plantsCatalogList" class="space-y-2 max-h-96 overflow-y-auto pr-1"></div>
               <form onsubmit="addCustomPlant(event)" class="pt-3 border-t border-slate-200 space-y-2">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <input type="text" id="newPlantName" required placeholder="Nome botanico (es. Hygrophila polysperma)" class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
-                  <input type="text" id="newPlantNote" placeholder="Esigenze (es. Luce media, no CO₂)" class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+                  <input type="text" id="newPlantName" required placeholder="Nome botanico (es. Ludwigia repens)" class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+                  <input type="text" id="newPlantNote" placeholder="Esigenze (es. Luce media, stelo)" class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
                 </div>
                 <button type="submit" class="w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition">
                   + Aggiungi Pianta
@@ -970,7 +947,7 @@
                 <h2 class="text-base font-bold text-slate-900">Hardscape & Fondo (Legni, Rocce, Substrato)</h2>
                 <p class="text-xs text-slate-500">Seleziona legni, rocce e fondo: gli elementi calcarei o attivi vengono considerati nei consigli chimici.</p>
               </div>
-              <div id="hardscapeCatalogList" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+              <div id="hardscapeCatalogList" class="space-y-2 max-h-96 overflow-y-auto pr-1"></div>
               <form onsubmit="addCustomHardscape(event)" class="pt-3 border-t border-slate-200 space-y-2">
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <input type="text" id="newHardName" required placeholder="Nome (es. Legno Mopani / Quarzo nero)" class="sm:col-span-2 rounded-xl border border-slate-300 px-3 py-2 text-xs" />
@@ -999,9 +976,7 @@
           </div>
         </section>
 
-        <!-- =========================================================
-             TAB 5: PROMEMORIA & SINCRONIZZAZIONE MULTI-DISPOSITIVO
-             ========================================================= -->
+        <!-- TAB 5: PROMEMORIA & SINCRONIZZAZIONE MULTI-DISPOSITIVO -->
         <section id="tab-reminders" class="hidden space-y-6">
           <div class="lab-card rounded-2xl p-5 sm:p-6 border-l-4 border-l-brand-600">
             <div class="flex flex-wrap items-start justify-between gap-4">
@@ -1126,7 +1101,6 @@
     let isRemoteApplying = false;
     let appInitialized = false;
 
-    // Cataloghi Preset
     const PRESET_FILTERS = [
       { id: 'pf-1', name: 'BLAU FM-120', type: 'Zainetto (HOB)', flow: 120, media: 'Spugna + mini cannolicchi', selected: false },
       { id: 'pf-2', name: 'Eheim Liberty 75', type: 'Zainetto (HOB)', flow: 380, media: 'Cartucce spugna/bio', selected: false },
@@ -1160,10 +1134,20 @@
       { id: 'pl-2', name: 'Limnophila sessiliflora', note: 'Stelo • Rustica, ottima contro le alghe', selected: false },
       { id: 'pl-3', name: 'Rotala rotundifolia', note: 'Stelo • Adattabile a fondi inerti', selected: false },
       { id: 'pl-4', name: 'Bacopa caroliniana', note: 'Stelo • Crescita ordinata, molto resistente', selected: false },
-      { id: 'pl-5', name: 'Ceratophyllum demersum', note: 'Galleggiante/Stelo • Alto assorbimento nutrienti', selected: false },
-      { id: 'pl-6', name: 'Anubias barteri var. nana', note: 'Epifita su legno/roccia • Luce bassa', selected: false },
-      { id: 'pl-7', name: 'Microsorum pteropus (Felce di Giava)', note: 'Epifita • Indistruttibile, zero fertilizzanti', selected: false },
-      { id: 'pl-8', name: 'Taxiphyllum barbieri (Muschio di Giava)', note: 'Muschio • Rifugio per avannotti e caridine', selected: false }
+      { id: 'pl-5', name: 'Hygrophila corymbosa (Siamensis / Compact)', note: 'Stelo • Foglie ampie o compatte, facile', selected: false },
+      { id: 'pl-6', name: 'Ludwigia repens / palustris', note: 'Stelo • Sfuma sul rossiccio con buona luce', selected: false },
+      { id: 'pl-7', name: 'Egeria densa / Elodea canadensis', note: 'Stelo • Ossigenante e anti-alghe iniziale', selected: false },
+      { id: 'pl-8', name: 'Ceratophyllum demersum', note: 'Galleggiante/Stelo • Alto assorbimento nutrienti', selected: false },
+      { id: 'pl-9', name: 'Vallisneria spiralis / nana', note: 'Nastro • Sfondo, adatta anche ad acque medio-dure', selected: false },
+      { id: 'pl-10', name: 'Cryptocoryne wendtii / parva', note: 'Rosetta • Fondo, tollerante alla luce bassa', selected: false },
+      { id: 'pl-11', name: 'Anubias barteri var. nana / petite', note: 'Epifita su legno/roccia • Luce bassa, lenta', selected: false },
+      { id: 'pl-12', name: 'Microsorum pteropus (Felce di Giava / Trident)', note: 'Epifita • Indistruttibile, zero fertilizzanti', selected: false },
+      { id: 'pl-13', name: 'Bucephalandra sp.', note: 'Epifita • Crescita lenta, ottima su legni/rocce', selected: false },
+      { id: 'pl-14', name: 'Taxiphyllum barbieri (Muschio di Giava)', note: 'Muschio • Rifugio per avannotti e caridine', selected: false },
+      { id: 'pl-15', name: 'Vesicularia / Christmas Moss / Flame Moss', note: 'Muschio • Decorativo su legni e pietre', selected: false },
+      { id: 'pl-16', name: 'Lemna minor / Salvinia natans / Limnobium', note: 'Galleggianti • Ombreggiano e assorbono NO₃/NH₄', selected: false },
+      { id: 'pl-17', name: 'Eleocharis parvula / acicularis', note: 'Prato/Fondo • Steli sottili, richiede luce discreta', selected: false },
+      { id: 'pl-18', name: 'Marsilea hirsuta / crenata', note: 'Prato/Fondo • Quadrifogli bassi, facile in low-tech', selected: false }
     ];
 
     const PRESET_HARDSCAPE = [
@@ -1178,9 +1162,6 @@
     let charts = {};
     let reminderFilter = 'all';
 
-    // =========================================================
-    // GESTIONE AUTENTICAZIONE EMAIL / PASSWORD + UID
-    // =========================================================
     window.effettuaAccesso = async function(e) {
       if (e) e.preventDefault();
       const email = document.getElementById('email').value.trim();
@@ -1414,9 +1395,6 @@
       );
     }
 
-    // =========================================================
-    // WIZARD PRIMO AVVIO (CREA VASCA O COLLEGA CODICE)
-    // =========================================================
     window.handleCreateNewTank = async function(e) {
       e.preventDefault();
       const submitBtn = e.target.querySelector('button[type="submit"]');
@@ -1451,11 +1429,9 @@
           management
         });
 
-        // Salva subito in locale e mostra l'app così non resta mai bloccata
         localStorage.setItem(LOCAL_STATE_KEY, JSON.stringify(state));
         showMainShell();
 
-        // Sincronizza su Firestore senza bloccare l'interfaccia
         await persistState();
         if (db) attachRoomListener(roomCode);
         showToast(`Vasca "${name}" creata! Codice sync: ${roomCode}`, 'success');
@@ -1560,9 +1536,6 @@
       renderApp();
     }
 
-    // =========================================================
-    // CALCOLO DINAMICO TARGET IDEALI + MODIFICA MANUALE
-    // =========================================================
     function computeAutoTargets() {
       const activeSpecies = state.species.filter(s => s.selected);
       const activeHardscape = state.hardscape.filter(h => h.selected);
