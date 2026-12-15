@@ -2824,10 +2824,32 @@
     persistState();
 
 onSnapshot(docRef, (snapshot) => {
-  if (snapshot.exists()) {
-    const data = snapshot.data();
-    // aggiorna l'interfaccia senza resettare i form
+  if (!snapshot.exists()) {
+    // Documento non ancora creato su Firestore: aggiorna solo lo stato visivo senza bloccarlo su "Connessione..."
+    setSyncStatus("Pronto (in attesa del primo salvataggio)", "ok");
+    return;
   }
+
+  const remote = snapshot.data();
+
+  // Evita loop se la modifica arriva già da questo stesso dispositivo/salvataggio appena fatto
+  if (remote.updatedBy === localUid && remote.updatedAt === state.updatedAt) {
+    setSyncStatus("Cloud Sincronizzato", "ok");
+    return;
+  }
+
+  state = {
+    ...state,
+    ...remote,
+    updatedAt: remote.updatedAt || Date.now()
+  };
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  setSyncStatus("Cloud Sincronizzato", "ok");
+  renderApp();
+}, (err) => {
+  console.error("Errore onSnapshot Firestore:", err);
+  setSyncStatus("Errore cloud (salvato in locale)", "warn");
 });
   </script>
 </body>
