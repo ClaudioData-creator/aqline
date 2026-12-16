@@ -145,7 +145,6 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <!-- Card 1: Crea Nuova Vasca Vuota -->
           <div class="lab-card rounded-2xl p-6 space-y-4">
             <div class="flex items-center gap-2.5">
               <span class="w-8 h-8 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center font-bold text-sm">1</span>
@@ -195,7 +194,6 @@
             </form>
           </div>
 
-          <!-- Card 2: Collega Vasca Esistente -->
           <div class="lab-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
             <div class="space-y-4">
               <div class="flex items-center gap-2.5">
@@ -311,6 +309,7 @@
         <section id="tab-dashboard" class="space-y-6">
           <div id="smartAlertsBox" class="hidden space-y-2"></div>
 
+          <!-- KPI CARDS -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="lab-card rounded-2xl p-5">
               <div class="flex items-center justify-between mb-2">
@@ -377,6 +376,97 @@
             </div>
           </div>
 
+          <!-- AZIONI RAPIDE QUOTIDIANE (TEMPERATURA + DOSAGGI / CAMBIO ACQUA) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <!-- Rilevazione Rapida Temperatura -->
+            <div class="lg:col-span-5 lab-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <h2 class="text-sm sm:text-base font-bold text-slate-900">Controllo Rapido Temperatura</h2>
+                  <span id="quickTempLastBadge" class="text-[11px] font-mono font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md">Nessuna lettura</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-0.5">Tocca un valore per registrare istantaneamente la temperatura letta sul termometro.</p>
+              </div>
+
+              <div class="grid grid-cols-4 gap-2">
+                <button type="button" onclick="quickLogTemperature(20)" class="py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-400 hover:text-amber-900 font-mono font-bold text-xs sm:text-sm text-slate-800 transition">20°C</button>
+                <button type="button" onclick="quickLogTemperature(21)" class="py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-400 hover:text-amber-900 font-mono font-bold text-xs sm:text-sm text-slate-800 transition">21°C</button>
+                <button type="button" onclick="quickLogTemperature(22)" class="py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-400 hover:text-amber-900 font-mono font-bold text-xs sm:text-sm text-slate-800 transition">22°C</button>
+                <button type="button" onclick="quickLogTemperature(23)" class="py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-400 hover:text-amber-900 font-mono font-bold text-xs sm:text-sm text-slate-800 transition">23°C</button>
+                <button type="button" onclick="quickLogTemperature(24)" class="py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-400 hover:text-amber-900 font-mono font-bold text-xs sm:text-sm text-slate-800 transition">24°C</button>
+                <button type="button" onclick="quickLogTemperature(25)" class="py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-400 hover:text-amber-900 font-mono font-bold text-xs sm:text-sm text-slate-800 transition">25°C</button>
+                <button type="button" onclick="quickLogTemperature(26)" class="py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-400 hover:text-amber-900 font-mono font-bold text-xs sm:text-sm text-slate-800 transition">26°C</button>
+                <button type="button" onclick="quickLogTemperature(27)" class="py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-400 hover:text-amber-900 font-mono font-bold text-xs sm:text-sm text-slate-800 transition">27°C</button>
+              </div>
+
+              <form onsubmit="quickLogCustomTemperature(event)" class="flex items-center gap-2 pt-1">
+                <input type="number" step="0.1" id="quickCustomTempInput" placeholder="Decimale (es. 22.5)" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono focus:border-brand-600 focus:outline-none" />
+                <button type="submit" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition whitespace-nowrap">
+                  Registra °C
+                </button>
+              </form>
+            </div>
+
+            <!-- Registro Rapido Fertilizzazione, Alimentazione, Condizionatore & Batteri -->
+            <div class="lg:col-span-7 lab-card rounded-2xl p-5 flex flex-col justify-between space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-sm sm:text-base font-bold text-slate-900">Registro Rapido Gestione & Dosaggi</h2>
+                  <p class="text-xs text-slate-500">Registra fertilizzanti, mangime, biocondizionatore o batteri (anche legati al cambio acqua) per incrociarli con l'andamento chimico.</p>
+                </div>
+                <span id="quickCareMonthSummary" class="text-[11px] font-mono font-semibold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-md border border-brand-200">0 interventi questo mese</span>
+              </div>
+
+              <!-- Selettore Rapido Categoria -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="quickCareCategoryBtns">
+                <button type="button" onclick="selectQuickCareCategory('Fertilizzazione')" data-care="Fertilizzazione" class="care-cat-btn active py-2 px-2.5 rounded-xl border border-emerald-500 bg-emerald-50 text-emerald-900 text-xs font-bold text-center transition">
+                  🌿 Fertilizzante
+                </button>
+                <button type="button" onclick="selectQuickCareCategory('Alimentazione')" data-care="Alimentazione" class="care-cat-btn py-2 px-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-bold text-center transition">
+                  🍤 Mangime
+                </button>
+                <button type="button" onclick="selectQuickCareCategory('Biocondizionatore')" data-care="Biocondizionatore" class="care-cat-btn py-2 px-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-bold text-center transition">
+                  💧 Biocondizionatore
+                </button>
+                <button type="button" onclick="selectQuickCareCategory('Batteri')" data-care="Batteri" class="care-cat-btn py-2 px-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-bold text-center transition">
+                  🦠 Batteri
+                </button>
+              </div>
+
+              <form onsubmit="saveQuickCareEvent(event)" class="space-y-2.5">
+                <input type="hidden" id="quickCareCategory" value="Fertilizzazione" />
+
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                  <div class="sm:col-span-3">
+                    <input type="text" id="quickCareDose" placeholder="Dose (es. 1 ml / 1 pizzico)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono focus:border-brand-600 focus:outline-none" />
+                  </div>
+                  <div class="sm:col-span-6">
+                    <input type="text" id="quickCareNote" placeholder="Prodotto o dettaglio (es. Seachem Flourish, Microgranuli...)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-brand-600 focus:outline-none" />
+                  </div>
+                  <div class="sm:col-span-3">
+                    <button type="submit" class="w-full py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs shadow-xs transition">
+                      + Salva Evento
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Opzione Concomitanza Cambio Acqua -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <label class="flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700">
+                    <input type="checkbox" id="quickCareWithWaterChange" onchange="toggleQuickWaterChangeInput()" class="w-4 h-4 accent-brand-600 rounded" />
+                    <span>In concomitanza con Cambio d'acqua</span>
+                  </label>
+                  <div id="quickWaterChangeLitersBox" class="hidden flex items-center gap-2">
+                    <span class="text-[11px] text-slate-500">Litri cambiati:</span>
+                    <input type="number" step="0.5" id="quickCareWaterLiters" oninput="updateQuickWaterChangeHint()" placeholder="es. 5" class="w-20 rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-mono" />
+                    <span id="quickCareWaterHint" class="text-[11px] font-mono font-bold text-brand-700"></span>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- VALORI IDEALI -->
           <div class="lab-card rounded-2xl p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -470,22 +560,38 @@
             </div>
           </div>
 
+          <!-- GRAFICO GENERALE CON INTRECCIO INTERVENTI -->
           <div class="lab-card rounded-2xl p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 class="text-base sm:text-lg font-bold text-slate-900">Grafico Generale Andamento Acquario</h2>
-                <p class="text-xs text-slate-500">Indice di Salute (%) nel tempo con linea della media storica e andamento ciclo dell'azoto (NH₃, NO₂, NO₃)</p>
+                <h2 class="text-base sm:text-lg font-bold text-slate-900">Grafico Generale Andamento Acquario & Interventi</h2>
+                <p class="text-xs text-slate-500">Indice di Salute (%) e ciclo dell'azoto intrecciati con cambi acqua, fertilizzazioni, alimentazione e batteri</p>
               </div>
-              <button onclick="switchTab('tests')" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs shadow-xs transition">
-                + Registra Test Acqua
-              </button>
+              <div class="flex items-center gap-2 flex-wrap">
+                <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer">
+                  <input type="checkbox" id="toggleEventMarkersCheckbox" checked onchange="renderApp()" class="w-3.5 h-3.5 accent-brand-600 rounded" />
+                  <span>Mostra eventi sui grafici</span>
+                </label>
+                <button onclick="switchTab('tests')" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs shadow-xs transition">
+                  + Registra Test Acqua
+                </button>
+              </div>
+            </div>
+
+            <!-- Legenda Interventi Intrecciati -->
+            <div class="flex flex-wrap items-center gap-2 text-[11px]">
+              <span class="font-semibold text-slate-500">Legenda eventi sul grafico:</span>
+              <span class="px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 border border-sky-200 font-semibold">💧 Cambio / Biocond.</span>
+              <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">🌿 Fertilizzante</span>
+              <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 font-semibold">🍤 Mangime</span>
+              <span class="px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 border border-purple-200 font-semibold">🦠 Batteri</span>
             </div>
 
             <div id="meansSummaryBar" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5"></div>
 
             <div id="generalChartEmptyState" class="hidden py-12 px-4 text-center bg-slate-50 rounded-2xl border border-dashed border-slate-300">
               <p class="text-sm font-bold text-slate-700">Nessuna misurazione ancora registrata</p>
-              <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">Inserisci la tua prima rilevazione nella scheda "Test Acqua" per visualizzare l'andamento generale, le medie e tutti i grafici dei parametri.</p>
+              <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">Inserisci la tua prima rilevazione nella scheda "Test Acqua" oppure usa i tasti rapidi temperatura qui sopra per iniziare.</p>
               <button onclick="switchTab('tests')" class="mt-4 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Inserisci Prima Rilevazione</button>
             </div>
 
@@ -494,10 +600,11 @@
             </div>
           </div>
 
+          <!-- GRAFICI SINGOLI PER PARAMETRO -->
           <div class="space-y-3">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between flex-wrap gap-2">
               <h2 class="text-base sm:text-lg font-bold text-slate-900">Grafici Singoli per Parametro</h2>
-              <span class="text-xs text-slate-500">Area verde = range ideale • Linea tratteggiata = media rilevata</span>
+              <span class="text-xs text-slate-500">Area verde = range ideale • Linea orizzontale = media • Linee verticali = interventi</span>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -657,7 +764,10 @@
 
           <div class="lab-card rounded-2xl p-5">
             <div class="flex items-center justify-between mb-4">
-              <h3 class="text-base font-bold text-slate-900">Storico Rilevazioni</h3>
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Storico Rilevazioni & Correlazione Interventi</h3>
+                <p class="text-xs text-slate-500">Ogni riga mostra i valori rilevati e gli interventi effettuati nello stesso giorno o nelle 48h precedenti.</p>
+              </div>
               <span id="testsCountBadge" class="text-xs font-mono text-slate-500">0 misurazioni</span>
             </div>
             <div class="overflow-x-auto">
@@ -674,7 +784,7 @@
                     <th class="py-3 px-2">NO₃</th>
                     <th class="py-3 px-2">µS/cm</th>
                     <th class="py-3 px-2">Salute</th>
-                    <th class="py-3 px-2">Note / Aspetto</th>
+                    <th class="py-3 px-2">Interventi 48h / Note</th>
                     <th class="py-3 px-2 text-right">Azioni</th>
                   </tr>
                 </thead>
@@ -689,8 +799,8 @@
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div class="lg:col-span-2 space-y-5">
               <div class="lab-card rounded-2xl p-5 sm:p-6">
-                <h2 class="text-lg font-bold text-slate-900 mb-1">Registra Intervento o Manutenzione</h2>
-                <p class="text-xs text-slate-500 mb-4">Tieni traccia di cambi d'acqua, dosaggi prodotti, pulizia filtro, potature e nuovi inserimenti.</p>
+                <h2 class="text-lg font-bold text-slate-900 mb-1">Registra Intervento, Dosaggio o Manutenzione</h2>
+                <p class="text-xs text-slate-500 mb-4">Tieni traccia di cambi d'acqua, fertilizzazioni, alimentazione, biocondizionatore e batteri.</p>
 
                 <form onsubmit="saveMaintenanceEvent(event)" class="space-y-4">
                   <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -698,9 +808,12 @@
                       <label class="block text-xs font-semibold text-slate-700 mb-1">Tipo Intervento *</label>
                       <select id="maintType" onchange="onMaintTypeChange()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:border-brand-600 focus:outline-none">
                         <option value="Cambio d'acqua">Cambio d'acqua parziale</option>
-                        <option value="Dosaggio Biocondizionatore / Batteri">Dosaggio Biocondizionatore / Batteri</option>
+                        <option value="Fertilizzazione">Fertilizzazione piante</option>
+                        <option value="Alimentazione">Alimentazione fauna</option>
+                        <option value="Biocondizionatore">Dosaggio Biocondizionatore</option>
+                        <option value="Batteri">Dosaggio Batteri</option>
                         <option value="Pulizia Filtro / Spugne">Pulizia Filtro / Spugne</option>
-                        <option value="Potatura Piante / Fertilizzazione">Potatura Piante / Fertilizzazione</option>
+                        <option value="Potatura Piante">Potatura Piante</option>
                         <option value="Inserimento Fauna / Flora">Inserimento Fauna / Flora</option>
                         <option value="Rabbocco Evaporazione">Rabbocco Evaporazione</option>
                       </select>
@@ -715,11 +828,30 @@
                     </div>
                   </div>
 
+                  <!-- Opzioni rapide extra per Cambio Acqua (Biocondizionatore + Batteri) -->
+                  <div id="maintWaterExtras" class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center gap-4 text-xs">
+                    <span class="font-semibold text-slate-700">Aggiunti al cambio acqua:</span>
+                    <label class="flex items-center gap-1.5 cursor-pointer font-medium text-slate-700">
+                      <input type="checkbox" id="maintAddBiocond" checked class="w-4 h-4 accent-brand-600 rounded" />
+                      <span>💧 Biocondizionatore</span>
+                    </label>
+                    <label class="flex items-center gap-1.5 cursor-pointer font-medium text-slate-700">
+                      <input type="checkbox" id="maintAddBatteri" class="w-4 h-4 accent-brand-600 rounded" />
+                      <span>🦠 Batteri attivatori</span>
+                    </label>
+                  </div>
+
                   <div id="maintDoseHelper" class="hidden p-3 rounded-xl bg-brand-50 border border-brand-200 text-xs text-brand-900"></div>
 
-                  <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Descrizione / Prodotti usati *</label>
-                    <input type="text" id="maintDesc" required placeholder="es. Sifonato leggermente il fondo, cambiati 5L con biocondizionatore" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-brand-600 focus:outline-none" />
+                  <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                    <div>
+                      <label class="block text-xs font-semibold text-slate-700 mb-1">Dose / Quantità</label>
+                      <input type="text" id="maintDoseAmount" placeholder="es. 1.2 ml / 1 pizzico" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono focus:border-brand-600 focus:outline-none" />
+                    </div>
+                    <div class="sm:col-span-3">
+                      <label class="block text-xs font-semibold text-slate-700 mb-1">Descrizione / Prodotti usati *</label>
+                      <input type="text" id="maintDesc" required placeholder="es. Sifonato leggermente il fondo, cambiati 5L con biocondizionatore" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-brand-600 focus:outline-none" />
+                    </div>
                   </div>
 
                   <div class="flex justify-end">
@@ -730,8 +862,17 @@
                 </form>
               </div>
 
-              <div class="lab-card rounded-2xl p-5">
-                <h3 class="text-base font-bold text-slate-900 mb-3">Cronologia Interventi</h3>
+              <div class="lab-card rounded-2xl p-5 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-base font-bold text-slate-900">Cronologia Interventi</h3>
+                  <div class="flex flex-wrap gap-1.5" id="maintFilterPills">
+                    <button onclick="setMaintFilter('all')" data-mfilter="all" class="mfilter-btn px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold">Tutti</button>
+                    <button onclick="setMaintFilter('water')" data-mfilter="water" class="mfilter-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-semibold">Cambi / Biocond.</button>
+                    <button onclick="setMaintFilter('fert')" data-mfilter="fert" class="mfilter-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-semibold">Fertilizzante</button>
+                    <button onclick="setMaintFilter('food')" data-mfilter="food" class="mfilter-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-semibold">Mangime</button>
+                    <button onclick="setMaintFilter('bact')" data-mfilter="bact" class="mfilter-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-semibold">Batteri</button>
+                  </div>
+                </div>
                 <div id="maintenanceEventsList" class="space-y-2.5"></div>
               </div>
             </div>
@@ -1079,7 +1220,6 @@
     const LOCAL_STATE_KEY = 'aqualab_precision_state_v1';
     const ACTIVE_ROOM_KEY = 'aqualab_active_room_code_v1';
 
-    // UID autorizzato da Firebase Authentication -> Users
     const ALLOWED_UID = "WgLD7oznm5bem5qTDTbYCqkdnLp2";
 
     const USER_FIREBASE_CONFIG = {
@@ -1161,6 +1301,7 @@
     let state = null;
     let charts = {};
     let reminderFilter = 'all';
+    let maintFilter = 'all';
 
     window.effettuaAccesso = async function(e) {
       if (e) e.preventDefault();
@@ -1540,6 +1681,154 @@
       renderApp();
     }
 
+    function getLocalNowISO() {
+      const now = new Date();
+      const tz = now.getTimezoneOffset() * 60000;
+      return (new Date(now - tz)).toISOString().slice(0, 16);
+    }
+
+    /* =========================================================
+       CONTROLLO RAPIDO TEMPERATURA (PULSANTI + LIBERO)
+       ========================================================= */
+    window.quickLogTemperature = async function(tempVal) {
+      if (!state) return;
+      const numericTemp = Number(tempVal);
+      if (!Number.isFinite(numericTemp)) return;
+
+      const record = {
+        id: 'test-' + Date.now(),
+        dateTime: getLocalNowISO(),
+        temp: numericTemp,
+        ph: null,
+        gh: null,
+        kh: null,
+        nh3: null,
+        no2: null,
+        no3: null,
+        tds: null,
+        visualStatus: 'Rilevazione rapida temperatura',
+        notes: 'Controllo termometro'
+      };
+
+      state.tests.push(record);
+      await persistState();
+      renderApp();
+
+      const { targets } = getEffectiveTargets();
+      if (numericTemp < targets.tMin || numericTemp > targets.tMax) {
+        showToast(`Temperatura ${numericTemp}°C registrata (fuori target ${targets.tMin}-${targets.tMax}°C)!`, 'error');
+      } else {
+        showToast(`Temperatura ${numericTemp}°C registrata!`, 'success');
+      }
+    };
+
+    window.quickLogCustomTemperature = async function(e) {
+      e.preventDefault();
+      const inp = document.getElementById('quickCustomTempInput');
+      const val = parseFloat(inp.value);
+      if (!Number.isFinite(val) || val < 5 || val > 42) {
+        showToast('Inserisci una temperatura valida (es. 22.5).', 'error');
+        return;
+      }
+      inp.value = '';
+      await window.quickLogTemperature(val);
+    };
+
+    /* =========================================================
+       REGISTRO RAPIDO GESTIONE & DOSAGGI (FERT / MANGIME / BIOCOND / BATTERI)
+       ========================================================= */
+    window.selectQuickCareCategory = function(category) {
+      document.getElementById('quickCareCategory').value = category;
+      const styles = {
+        'Fertilizzazione': 'border-emerald-500 bg-emerald-50 text-emerald-900',
+        'Alimentazione': 'border-amber-500 bg-amber-50 text-amber-900',
+        'Biocondizionatore': 'border-sky-500 bg-sky-50 text-sky-900',
+        'Batteri': 'border-purple-500 bg-purple-50 text-purple-900'
+      };
+      document.querySelectorAll('.care-cat-btn').forEach(btn => {
+        const cat = btn.dataset.care;
+        if (cat === category) {
+          btn.className = `care-cat-btn active py-2 px-2.5 rounded-xl border ${styles[cat]} text-xs font-bold text-center transition`;
+        } else {
+          btn.className = 'care-cat-btn py-2 px-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-bold text-center transition';
+        }
+      });
+
+      // Se seleziona Biocondizionatore o Batteri, suggerisce automaticamente l'abbinamento al cambio acqua
+      const wcCheckbox = document.getElementById('quickCareWithWaterChange');
+      if (category === 'Biocondizionatore' || category === 'Batteri') {
+        wcCheckbox.checked = true;
+      } else {
+        wcCheckbox.checked = false;
+      }
+      toggleQuickWaterChangeInput();
+    };
+
+    window.toggleQuickWaterChangeInput = function() {
+      const checked = document.getElementById('quickCareWithWaterChange').checked;
+      const box = document.getElementById('quickWaterChangeLitersBox');
+      box.classList.toggle('hidden', !checked);
+      if (checked && !document.getElementById('quickCareWaterLiters').value && state) {
+        const suggested = Math.max(1, Math.round((state.tank.netLiters || 20) * 0.25));
+        document.getElementById('quickCareWaterLiters').value = suggested;
+      }
+      updateQuickWaterChangeHint();
+    };
+
+    window.updateQuickWaterChangeHint = function() {
+      const l = Number(document.getElementById('quickCareWaterLiters').value) || 0;
+      const hint = document.getElementById('quickCareWaterHint');
+      if (l > 0) {
+        const stdBiocond = ((l / 40) * 10).toFixed(2).replace(/\.00$/, '');
+        hint.textContent = `(Biocond. rif: ~${stdBiocond} ml)`;
+      } else {
+        hint.textContent = '';
+      }
+    };
+
+    window.saveQuickCareEvent = async function(e) {
+      e.preventDefault();
+      if (!state) return;
+      const category = document.getElementById('quickCareCategory').value;
+      const dose = document.getElementById('quickCareDose').value.trim();
+      const note = document.getElementById('quickCareNote').value.trim();
+      const withWaterChange = document.getElementById('quickCareWithWaterChange').checked;
+      const waterLiters = withWaterChange ? (Number(document.getElementById('quickCareWaterLiters').value) || null) : null;
+      const todayDate = new Date().toISOString().split('T')[0];
+
+      // Se abbinato a cambio acqua, registra anche il cambio acqua nella stessa data
+      if (withWaterChange) {
+        state.maintenanceEvents.push({
+          id: 'maint-' + Date.now() + '-wc',
+          type: "Cambio d'acqua",
+          date: todayDate,
+          liters: waterLiters,
+          dose: '',
+          withWaterChange: true,
+          desc: `Cambio acqua${waterLiters ? ' (' + waterLiters + 'L)' : ''} con aggiunta di ${category}${dose ? ' (' + dose + ')' : ''}${note ? ' • ' + note : ''}`
+        });
+      }
+
+      state.maintenanceEvents.push({
+        id: 'maint-' + (Date.now() + 1),
+        type: category,
+        date: todayDate,
+        liters: waterLiters,
+        dose: dose,
+        withWaterChange: withWaterChange,
+        desc: `${note || category}${dose ? ' • Dose: ' + dose : ''}${withWaterChange ? ' (al cambio acqua' + (waterLiters ? ' ' + waterLiters + 'L' : '') + ')' : ''}`
+      });
+
+      await persistState();
+      document.getElementById('quickCareDose').value = '';
+      document.getElementById('quickCareNote').value = '';
+      renderApp();
+      showToast(`${category}${withWaterChange ? ' + Cambio acqua' : ''} registrato!`, 'success');
+    };
+
+    /* =========================================================
+       TARGET DINAMICI & VALUTAZIONE SALUTE
+       ========================================================= */
     function computeAutoTargets() {
       const activeSpecies = state.species.filter(s => s.selected);
       const activeHardscape = state.hardscape.filter(h => h.selected);
@@ -1801,6 +2090,32 @@
       return list.sort((a, b) => a.date.localeCompare(b.date));
     }
 
+    function getLastNumericValue(sortedTests, key) {
+      for (let i = sortedTests.length - 1; i >= 0; i--) {
+        if (sortedTests[i][key] !== null && sortedTests[i][key] !== undefined) {
+          return { val: Number(sortedTests[i][key]), item: sortedTests[i], idx: i };
+        }
+      }
+      return null;
+    }
+
+    function getPrevNumericValue(sortedTests, key, beforeIdx) {
+      for (let i = beforeIdx - 1; i >= 0; i--) {
+        if (sortedTests[i][key] !== null && sortedTests[i][key] !== undefined) {
+          return Number(sortedTests[i][key]);
+        }
+      }
+      return null;
+    }
+
+    function formatDeltaBadge(curr, prev, decimals = 1) {
+      if (curr === null || prev === null) return '';
+      const diff = Number((curr - prev).toFixed(decimals));
+      if (diff === 0) return '<span class="text-[10px] text-slate-400 ml-0.5">=</span>';
+      if (diff > 0) return `<span class="text-[10px] text-amber-600 ml-0.5">▲+${diff}</span>`;
+      return `<span class="text-[10px] text-sky-600 ml-0.5">▼${diff}</span>`;
+    }
+
     function renderApp() {
       if (!state) return;
       const todayISO = new Date().toISOString().split('T')[0];
@@ -1831,6 +2146,23 @@
 
       const sortedTests = [...state.tests].sort((a, b) => a.dateTime.localeCompare(b.dateTime));
       const latestTest = sortedTests.length ? sortedTests[sortedTests.length - 1] : null;
+
+      // Badge riepilogo rapido temperatura & interventi mese
+      const lastTempObj = getLastNumericValue(sortedTests, 'temp');
+      const qtBadge = document.getElementById('quickTempLastBadge');
+      if (qtBadge) {
+        if (lastTempObj) {
+          const tTime = lastTempObj.item.dateTime.split('T')[1]?.slice(0, 5) || '';
+          qtBadge.textContent = `Ultima: ${lastTempObj.val}°C (${formatDateIT(lastTempObj.item.dateTime).slice(0, 5)} ${tTime})`;
+        } else {
+          qtBadge.textContent = 'Nessuna lettura';
+        }
+      }
+
+      const currentMonthPrefix = todayISO.slice(0, 7);
+      const monthEventsCount = state.maintenanceEvents.filter(ev => ev.date && ev.date.startsWith(currentMonthPrefix)).length;
+      const qmBadge = document.getElementById('quickCareMonthSummary');
+      if (qmBadge) qmBadge.textContent = `${monthEventsCount} eventi questo mese`;
 
       const healthScores = sortedTests.map(t => evaluateHealthScore(t, targets)).filter(v => v !== null);
       const latestHealth = healthScores.length ? healthScores[healthScores.length - 1] : null;
@@ -1872,12 +2204,25 @@
         document.getElementById('kpiCycleSub').textContent = 'Ciclaggio completato • Regime ordinario';
       }
 
+      // Ultimo valore disponibile per ciascun parametro + delta vs precedente
+      const lastPhObj = getLastNumericValue(sortedTests, 'ph');
+      const lastNo2Obj = getLastNumericValue(sortedTests, 'no2');
+      const lastGhObj = getLastNumericValue(sortedTests, 'gh');
+      const lastKhObj = getLastNumericValue(sortedTests, 'kh');
+      const lastNo3Obj = getLastNumericValue(sortedTests, 'no3');
+
       if (latestTest) {
         document.getElementById('kpiLastTestDate').textContent = `G${getDayFromStart(latestTest.dateTime)} (${formatDateIT(latestTest.dateTime).slice(0, 5)})`;
-        document.getElementById('kpiLastTemp').textContent = latestTest.temp != null ? `${latestTest.temp}°` : '--';
-        document.getElementById('kpiLastPh').textContent = latestTest.ph != null ? latestTest.ph : '--';
-        document.getElementById('kpiLastNo2').textContent = latestTest.no2 != null ? latestTest.no2 : '--';
-        document.getElementById('kpiLastExtra').textContent = `GH: ${latestTest.gh ?? '--'} • KH: ${latestTest.kh ?? '--'} • NO₃: ${latestTest.no3 ?? '--'}`;
+        document.getElementById('kpiLastTemp').innerHTML = lastTempObj
+          ? `${lastTempObj.val}°${formatDeltaBadge(lastTempObj.val, getPrevNumericValue(sortedTests, 'temp', lastTempObj.idx), 1)}`
+          : '--';
+        document.getElementById('kpiLastPh').innerHTML = lastPhObj
+          ? `${lastPhObj.val}${formatDeltaBadge(lastPhObj.val, getPrevNumericValue(sortedTests, 'ph', lastPhObj.idx), 2)}`
+          : '--';
+        document.getElementById('kpiLastNo2').innerHTML = lastNo2Obj
+          ? `${lastNo2Obj.val}${formatDeltaBadge(lastNo2Obj.val, getPrevNumericValue(sortedTests, 'no2', lastNo2Obj.idx), 2)}`
+          : '--';
+        document.getElementById('kpiLastExtra').textContent = `GH: ${lastGhObj ? lastGhObj.val : '--'} • KH: ${lastKhObj ? lastKhObj.val : '--'} • NO₃: ${lastNo3Obj ? lastNo3Obj.val : '--'}`;
       } else {
         document.getElementById('kpiLastTestDate').textContent = 'Nessuno';
         document.getElementById('kpiLastTemp').textContent = '--';
@@ -1980,12 +2325,58 @@
       }
     }
 
+    /* Costruisce annotazioni verticali sul grafico per intrecciare gli interventi con i test */
+    function buildEventAnnotationsForTimeline(sortedTests, showLabels = true) {
+      const showMarkersCheckbox = document.getElementById('toggleEventMarkersCheckbox');
+      if (showMarkersCheckbox && !showMarkersCheckbox.checked) return {};
+      if (!state || !state.maintenanceEvents.length || !sortedTests.length) return {};
+
+      const eventAnnotations = {};
+      const testDates = sortedTests.map(t => t.dateTime.split('T')[0]);
+
+      state.maintenanceEvents.forEach((ev, idx) => {
+        if (!ev.date) return;
+        // Trova l'indice sull'asse X più vicino alla data dell'intervento
+        let targetIdx = testDates.findIndex(d => d >= ev.date);
+        if (targetIdx === -1) targetIdx = testDates.length - 1;
+
+        let color = '#0284c7'; // Cambio / Biocondizionatore
+        let shortIcon = '💧';
+        if (ev.type.includes('Fertilizz')) { color = '#059669'; shortIcon = '🌿'; }
+        else if (ev.type.includes('Alimentaz')) { color = '#d97706'; shortIcon = '🍤'; }
+        else if (ev.type.includes('Batteri')) { color = '#7c3aed'; shortIcon = '🦠'; }
+
+        eventAnnotations[`evLine_${idx}`] = {
+          type: 'line',
+          xMin: targetIdx,
+          xMax: targetIdx,
+          borderColor: color + '99',
+          borderWidth: 1.5,
+          borderDash: [3, 3],
+          label: showLabels ? {
+            display: true,
+            content: `${shortIcon} ${ev.type.split(' ')[0]}`,
+            position: 'end',
+            yAdjust: (idx % 3) * 18,
+            backgroundColor: color,
+            color: '#ffffff',
+            font: { size: 9, family: 'Inter', weight: 'bold' },
+            padding: 3
+          } : { display: false }
+        };
+      });
+
+      return eventAnnotations;
+    }
+
     function renderCharts(sortedTests, targets) {
       const isEmpty = sortedTests.length === 0;
       document.getElementById('generalChartEmptyState').classList.toggle('hidden', !isEmpty);
       document.getElementById('generalChartContainer').classList.toggle('hidden', isEmpty);
 
       const labels = sortedTests.map(t => `G${getDayFromStart(t.dateTime)} (${formatDateIT(t.dateTime).slice(0, 5)})`);
+      const sharedEventAnnotations = buildEventAnnotationsForTimeline(sortedTests, true);
+      const compactEventAnnotations = buildEventAnnotationsForTimeline(sortedTests, false);
 
       destroyChart('generalTrendChart');
       if (!isEmpty) {
@@ -1995,7 +2386,7 @@
         const no2Series = sortedTests.map(t => t.no2 ?? null);
         const no3Series = sortedTests.map(t => t.no3 ?? null);
 
-        const annotations = {};
+        const annotations = { ...sharedEventAnnotations };
         if (meanHealth !== null) {
           annotations.meanHealthLine = {
             type: 'line',
@@ -2028,6 +2419,7 @@
                 backgroundColor: 'rgba(13, 148, 136, 0.10)',
                 borderWidth: 3,
                 fill: true,
+                spanGaps: true,
                 tension: 0.3,
                 yAxisID: 'yHealth',
                 pointRadius: 5
@@ -2038,6 +2430,7 @@
                 borderColor: '#e11d48',
                 borderWidth: 2,
                 borderDash: [4, 4],
+                spanGaps: true,
                 tension: 0.25,
                 yAxisID: 'yToxins',
                 pointRadius: 4
@@ -2047,6 +2440,7 @@
                 data: no2Series,
                 borderColor: '#d97706',
                 borderWidth: 2.5,
+                spanGaps: true,
                 tension: 0.25,
                 yAxisID: 'yToxins',
                 pointRadius: 4
@@ -2056,6 +2450,7 @@
                 data: no3Series,
                 borderColor: '#2563eb',
                 borderWidth: 2,
+                spanGaps: true,
                 tension: 0.25,
                 yAxisID: 'yNo3',
                 pointRadius: 4
@@ -2101,6 +2496,7 @@
         }
 
         const annotations = {
+          ...compactEventAnnotations,
           idealZone: {
             type: 'box',
             yMin: idealMin,
@@ -2169,12 +2565,9 @@
     }
 
     function initFormDefaults() {
-      const now = new Date();
-      const tz = now.getTimezoneOffset() * 60000;
-      const localISO = (new Date(now - tz)).toISOString().slice(0, 16);
       const dtInput = document.getElementById('testDateTime');
       if (dtInput) {
-        dtInput.value = localISO;
+        dtInput.value = getLocalNowISO();
         updateTestDayLabel();
       }
       const mDate = document.getElementById('maintDate');
@@ -2193,6 +2586,26 @@
     function readNumInput(id) {
       const v = document.getElementById(id).value.trim();
       return v === '' ? null : Number(v);
+    }
+
+    function buildSmartAdviceForTest(record, targets) {
+      const warnings = [];
+      if (record.nh3 != null && record.nh3 > targets.nh3Max) {
+        warnings.push(`NH₃ alta (${record.nh3} mg/L): effettua subito un cambio d'acqua 25–30% con biocondizionatore e sospendi il mangime per 24h.`);
+      }
+      if (record.no2 != null && record.no2 > targets.no2Max) {
+        warnings.push(`NO₂ rilevati (${record.no2} mg/L): cambio d'acqua parziale immediato, ossigenazione e dose di batteri.`);
+      }
+      if (record.no3 != null && record.no3 > targets.no3Max) {
+        warnings.push(`NO₃ oltre target (${record.no3} mg/L): programma un cambio d'acqua e riduci leggermente mangime o fertilizzazione.`);
+      }
+      if (record.ph != null && (record.ph < targets.phMin || record.ph > targets.phMax)) {
+        warnings.push(`pH (${record.ph}) fuori range ideale (${targets.phMin}–${targets.phMax}).`);
+      }
+      if (record.gh != null && (record.gh < targets.ghMin || record.gh > targets.ghMax)) {
+        warnings.push(`GH (${record.gh}) fuori range ideale (${targets.ghMin}–${targets.ghMax} °dGH): verifica il taglio osmosi/rubinetto.`);
+      }
+      return warnings;
     }
 
     window.saveWaterTest = async function(e) {
@@ -2219,7 +2632,13 @@
         showToast('Misurazione aggiornata!', 'success');
       } else {
         state.tests.push(record);
-        showToast('Misurazione registrata e sincronizzata!', 'success');
+        const { targets } = getEffectiveTargets();
+        const advice = buildSmartAdviceForTest(record, targets);
+        if (advice.length > 0) {
+          showToast(advice[0], 'error');
+        } else {
+          showToast('Misurazione registrata e tutti i parametri misurati sono nei target!', 'success');
+        }
       }
 
       await persistState();
@@ -2266,6 +2685,18 @@
       initFormDefaults();
     };
 
+    /* Trova gli interventi effettuati nello stesso giorno o nelle 48h prima del test */
+    function getCorrelatedEventsForTest(testDateTime) {
+      if (!state || !state.maintenanceEvents.length) return [];
+      const testDay = new Date(testDateTime.split('T')[0] + 'T00:00:00');
+      return state.maintenanceEvents.filter(ev => {
+        if (!ev.date) return false;
+        const evDay = new Date(ev.date + 'T00:00:00');
+        const diffDays = Math.round((testDay - evDay) / (1000 * 60 * 60 * 24));
+        return diffDays >= 0 && diffDays <= 2;
+      });
+    }
+
     function renderTestsTable(sortedTests, targets) {
       document.getElementById('testsCountBadge').textContent = `${sortedTests.length} misurazioni`;
       const tbody = document.getElementById('testsTableBody');
@@ -2278,6 +2709,15 @@
         const day = getDayFromStart(t.dateTime);
         const h = evaluateHealthScore(t, targets);
         const [dPart, timePart] = t.dateTime.split('T');
+        const correlated = getCorrelatedEventsForTest(t.dateTime);
+        const corrBadges = correlated.map(ev => {
+          let cls = 'bg-sky-50 text-sky-700 border-sky-200';
+          if (ev.type.includes('Fertilizz')) cls = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+          else if (ev.type.includes('Alimentaz')) cls = 'bg-amber-50 text-amber-800 border-amber-200';
+          else if (ev.type.includes('Batteri')) cls = 'bg-purple-50 text-purple-700 border-purple-200';
+          return `<span class="inline-block px-1.5 py-0.5 rounded border text-[10px] font-semibold ${cls} mr-1 mb-0.5">${ev.type}${ev.dose ? ' (' + ev.dose + ')' : ''}</span>`;
+        }).join('');
+
         return `
           <tr class="hover:bg-slate-50 transition">
             <td class="py-3 px-2 whitespace-nowrap">
@@ -2294,6 +2734,7 @@
             <td class="py-3 px-2 font-mono">${t.tds != null ? t.tds : '-'}</td>
             <td class="py-3 px-2 font-mono font-bold text-brand-700">${h !== null ? h + '%' : '-'}</td>
             <td class="py-3 px-2 max-w-xs">
+              ${corrBadges ? `<div class="mb-1">${corrBadges}</div>` : ''}
               <div class="text-xs font-medium text-slate-700">${t.visualStatus || ''}</div>
               <div class="text-[11px] text-slate-500 truncate">${t.notes || ''}</div>
             </td>
@@ -2310,6 +2751,7 @@
       const type = document.getElementById('maintType').value;
       const isWater = type === "Cambio d'acqua" || type === "Rabbocco Evaporazione";
       document.getElementById('maintLitersWrapper').classList.toggle('hidden', !isWater);
+      document.getElementById('maintWaterExtras').classList.toggle('hidden', type !== "Cambio d'acqua");
       updateMaintDosePreview();
     };
 
@@ -2329,48 +2771,111 @@
 
     window.saveMaintenanceEvent = async function(e) {
       e.preventDefault();
-      const ev = {
+      const type = document.getElementById('maintType').value;
+      const date = document.getElementById('maintDate').value;
+      const liters = readNumInput('maintLiters');
+      const dose = document.getElementById('maintDoseAmount').value.trim();
+      const desc = document.getElementById('maintDesc').value.trim();
+
+      state.maintenanceEvents.push({
         id: 'maint-' + Date.now(),
-        type: document.getElementById('maintType').value,
-        date: document.getElementById('maintDate').value,
-        liters: readNumInput('maintLiters'),
-        desc: document.getElementById('maintDesc').value.trim()
-      };
-      state.maintenanceEvents.push(ev);
+        type,
+        date,
+        liters,
+        dose,
+        withWaterChange: type === "Cambio d'acqua",
+        desc
+      });
+
+      // Se è un cambio d'acqua e sono spuntati Biocondizionatore o Batteri, crea i relativi eventi collegati
+      if (type === "Cambio d'acqua") {
+        if (document.getElementById('maintAddBiocond').checked) {
+          state.maintenanceEvents.push({
+            id: 'maint-' + (Date.now() + 1),
+            type: 'Biocondizionatore',
+            date,
+            liters,
+            dose,
+            withWaterChange: true,
+            desc: `Biocondizionatore dosato al cambio acqua${liters ? ' (' + liters + 'L)' : ''}`
+          });
+        }
+        if (document.getElementById('maintAddBatteri').checked) {
+          state.maintenanceEvents.push({
+            id: 'maint-' + (Date.now() + 2),
+            type: 'Batteri',
+            date,
+            liters,
+            dose: '',
+            withWaterChange: true,
+            desc: `Batteri attivatori dosati al cambio acqua${liters ? ' (' + liters + 'L)' : ''}`
+          });
+        }
+      }
+
       await persistState();
       e.target.reset();
       document.getElementById('maintDate').value = new Date().toISOString().split('T')[0];
       document.getElementById('maintDoseHelper').classList.add('hidden');
-      renderMaintenanceList();
-      showToast('Intervento registrato nel diario!', 'success');
+      onMaintTypeChange();
+      renderApp();
+      showToast('Intervento registrato nel diario e collegato ai grafici!', 'success');
     };
 
     window.deleteMaintenanceEvent = async function(id) {
       state.maintenanceEvents = state.maintenanceEvents.filter(x => x.id !== id);
       await persistState();
+      renderApp();
+    };
+
+    window.setMaintFilter = function(filter) {
+      maintFilter = filter;
+      document.querySelectorAll('.mfilter-btn').forEach(btn => {
+        btn.className = btn.dataset.mfilter === filter
+          ? 'mfilter-btn px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold'
+          : 'mfilter-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-semibold';
+      });
       renderMaintenanceList();
     };
 
     function renderMaintenanceList() {
       const container = document.getElementById('maintenanceEventsList');
-      if (state.maintenanceEvents.length === 0) {
-        container.innerHTML = `<p class="text-xs text-slate-400 py-6 text-center">Nessun intervento registrato. Usa il modulo sopra per annotare cambi acqua, dosaggi o manutenzioni.</p>`;
+      const filtered = state.maintenanceEvents.filter(ev => {
+        if (maintFilter === 'water') return ev.type.includes('Cambio') || ev.type.includes('Biocond');
+        if (maintFilter === 'fert') return ev.type.includes('Fertilizz');
+        if (maintFilter === 'food') return ev.type.includes('Alimentaz');
+        if (maintFilter === 'bact') return ev.type.includes('Batteri');
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400 py-6 text-center">Nessun intervento in questa categoria.</p>`;
         return;
       }
-      const sorted = [...state.maintenanceEvents].sort((a, b) => b.date.localeCompare(a.date));
-      container.innerHTML = sorted.map(ev => `
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start justify-between gap-3">
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-white border border-slate-200 text-slate-800">${ev.type}</span>
-              <span class="text-xs font-mono text-slate-500">${formatDateIT(ev.date)} (Giorno ${getDayFromStart(ev.date)})</span>
-              ${ev.liters ? `<span class="text-xs font-mono font-bold text-brand-700">${ev.liters}L</span>` : ''}
+
+      const sorted = [...filtered].sort((a, b) => b.date.localeCompare(a.date));
+      container.innerHTML = sorted.map(ev => {
+        let badgeStyle = 'bg-white border-slate-200 text-slate-800';
+        if (ev.type.includes('Fertilizz')) badgeStyle = 'bg-emerald-50 border-emerald-200 text-emerald-800';
+        else if (ev.type.includes('Alimentaz')) badgeStyle = 'bg-amber-50 border-amber-200 text-amber-900';
+        else if (ev.type.includes('Biocond') || ev.type.includes('Cambio')) badgeStyle = 'bg-sky-50 border-sky-200 text-sky-800';
+        else if (ev.type.includes('Batteri')) badgeStyle = 'bg-purple-50 border-purple-200 text-purple-800';
+
+        return `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${badgeStyle}">${ev.type}</span>
+                <span class="text-xs font-mono text-slate-500">${formatDateIT(ev.date)} (Giorno ${getDayFromStart(ev.date)})</span>
+                ${ev.liters ? `<span class="text-xs font-mono font-bold text-sky-700">${ev.liters}L</span>` : ''}
+                ${ev.dose ? `<span class="text-xs font-mono font-bold text-brand-700">${ev.dose}</span>` : ''}
+              </div>
+              <p class="text-xs text-slate-700 mt-1">${ev.desc}</p>
             </div>
-            <p class="text-xs text-slate-700 mt-1">${ev.desc}</p>
+            <button onclick="deleteMaintenanceEvent('${ev.id}')" class="text-xs text-slate-400 hover:text-rose-600 px-1.5">✕</button>
           </div>
-          <button onclick="deleteMaintenanceEvent('${ev.id}')" class="text-xs text-slate-400 hover:text-rose-600 px-1.5">✕</button>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     window.calculateOsmosisMix = function() {
