@@ -376,6 +376,91 @@
             </div>
           </div>
 
+          <!-- =========================================================
+               MODULO DIAGNOSTICO CHIMICO, CONSIGLIO NO3, SEMAFORO & SINTOMI
+               ========================================================= -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- 1. Tossicità NH3 Libera + Stima CO2 -->
+            <div class="lab-card rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h2 class="text-sm font-bold text-slate-900">Chimica Reale: NH₃ Libera & CO₂</h2>
+                <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600">pKa(T)</span>
+              </div>
+
+              <div id="nh3ToxicityBox" class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-slate-600">NH₃ libera stimata</span>
+                  <span id="nh3ToxBadge" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-200 text-slate-700">N/D</span>
+                </div>
+                <div id="nh3ToxValue" class="text-lg font-mono font-extrabold text-slate-900">-- mg/L</div>
+                <p id="nh3ToxDetail" class="text-[11px] text-slate-500">Servono NH₃/NH₄⁺, pH e Temperatura dall'ultimo test.</p>
+              </div>
+
+              <div id="co2EstimateBox" class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-slate-600">CO₂ disciolta stimata</span>
+                  <span id="co2Badge" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-200 text-slate-700">N/D</span>
+                </div>
+                <div id="co2Value" class="text-lg font-mono font-extrabold text-slate-900">-- mg/L</div>
+                <p id="co2Detail" class="text-[11px] text-slate-500">Servono pH e KH dall'ultimo test.</p>
+                <div id="co2HardscapeWarning" class="hidden mt-1.5 p-2 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-900 font-medium"></div>
+              </div>
+            </div>
+
+            <!-- 2. Consiglio Operativo NO3 + Semaforo Pre-Inserimento Fauna -->
+            <div class="lab-card rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h2 class="text-sm font-bold text-slate-900">Piano NO₃ & Semaforo Fauna</h2>
+                <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-brand-50 text-brand-700">7 giorni</span>
+              </div>
+
+              <div id="no3AdviceBox" class="p-3 rounded-xl bg-sky-50/70 border border-sky-200 space-y-1">
+                <div class="text-xs font-bold text-sky-900">Consiglio Operativo NO₃</div>
+                <p id="no3AdviceText" class="text-[11px] text-sky-800">Registra un test con NO₃ per calcolare quota e litri di cambio.</p>
+              </div>
+
+              <div id="faunaTrafficLightBox" class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-800">Semaforo Pre-Inserimento</span>
+                  <span id="faunaLightBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-200 text-slate-700">IN ATTESA</span>
+                </div>
+                <ul id="faunaLightReasons" class="text-[11px] text-slate-600 space-y-0.5 list-disc pl-4">
+                  <li>Servono rilevazioni negli ultimi 7 giorni.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 3. Scheda Sintomi / Problemi -->
+            <div class="lab-card rounded-2xl p-5 flex flex-col justify-between space-y-3">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <h2 class="text-sm font-bold text-slate-900">Scheda Sintomi / Problemi</h2>
+                  <span class="text-[10px] font-semibold text-slate-400">Diagnostica</span>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Selettore rapido</label>
+                  <select id="symptomSelect" onchange="renderSymptomDiagnosis()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-brand-600 focus:outline-none">
+                    <option value="diatoms">Diatomee (patina marrone su vetri/piante)</option>
+                    <option value="filamentous">Alghe verdi filamentose</option>
+                    <option value="bacterial_bloom">Nebbia batterica (acqua lattiginosa)</option>
+                    <option value="gasping">Pesci in superficie / boccheggio</option>
+                  </select>
+                </div>
+
+                <div id="symptomDiagnosisCard" class="p-3 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1.5 text-xs">
+                  <div id="symptomTitle" class="font-bold text-slate-900"></div>
+                  <p id="symptomCause" class="text-[11px] text-slate-700"></p>
+                  <p id="symptomAction" class="text-[11px] font-semibold text-brand-800"></p>
+                </div>
+              </div>
+
+              <button type="button" onclick="saveSymptomToMaintenanceLog()" class="w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+                Salva Diagnosi nello Storico Interventi
+              </button>
+            </div>
+          </div>
+
           <!-- AZIONI RAPIDE QUOTIDIANE (TEMPERATURA + DOSAGGI / CAMBIO ACQUA) -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
             <!-- Rilevazione Rapida Temperatura -->
@@ -417,7 +502,6 @@
                 <span id="quickCareMonthSummary" class="text-[11px] font-mono font-semibold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-md border border-brand-200">0 interventi questo mese</span>
               </div>
 
-              <!-- Selettore Rapido Categoria -->
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="quickCareCategoryBtns">
                 <button type="button" onclick="selectQuickCareCategory('Fertilizzazione')" data-care="Fertilizzazione" class="care-cat-btn active py-2 px-2.5 rounded-xl border border-emerald-500 bg-emerald-50 text-emerald-900 text-xs font-bold text-center transition">
                   🌿 Fertilizzante
@@ -450,7 +534,6 @@
                   </div>
                 </div>
 
-                <!-- Opzione Concomitanza Cambio Acqua -->
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/80">
                   <label class="flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700">
                     <input type="checkbox" id="quickCareWithWaterChange" onchange="toggleQuickWaterChangeInput()" class="w-4 h-4 accent-brand-600 rounded" />
@@ -578,7 +661,6 @@
               </div>
             </div>
 
-            <!-- Legenda Interventi Intrecciati -->
             <div class="flex flex-wrap items-center gap-2 text-[11px]">
               <span class="font-semibold text-slate-500">Legenda eventi sul grafico:</span>
               <span class="px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 border border-sky-200 font-semibold">💧 Cambio / Biocond.</span>
@@ -816,6 +898,7 @@
                         <option value="Potatura Piante">Potatura Piante</option>
                         <option value="Inserimento Fauna / Flora">Inserimento Fauna / Flora</option>
                         <option value="Rabbocco Evaporazione">Rabbocco Evaporazione</option>
+                        <option value="Diagnosi / Problema">Diagnosi / Problema</option>
                       </select>
                     </div>
                     <div>
@@ -828,7 +911,6 @@
                     </div>
                   </div>
 
-                  <!-- Opzioni rapide extra per Cambio Acqua (Biocondizionatore + Batteri) -->
                   <div id="maintWaterExtras" class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center gap-4 text-xs">
                     <span class="font-semibold text-slate-700">Aggiunti al cambio acqua:</span>
                     <label class="flex items-center gap-1.5 cursor-pointer font-medium text-slate-700">
@@ -1219,7 +1301,6 @@
 
     const LOCAL_STATE_KEY = 'aqualab_precision_state_v1';
     const ACTIVE_ROOM_KEY = 'aqualab_active_room_code_v1';
-
     const ALLOWED_UID = "WgLD7oznm5bem5qTDTbYCqkdnLp2";
 
     const USER_FIREBASE_CONFIG = {
@@ -1298,11 +1379,289 @@
       { id: 'hs-5', name: 'Fondo fertile allofano (Soil)', chem: 'Fondo fertile attivo', note: 'Assorbe KH e stabilizza pH leggermente acido (6.0-6.8)', selected: false }
     ];
 
+    const SYMPTOM_CATALOG = {
+      diatoms: {
+        title: 'Diatomee (alghe marroni polverose)',
+        cause: 'Comuni in vasche giovani o con silicati/luce sbilanciata; si rimuovono facilmente con le dita.',
+        action: 'Cambio acqua 25-30% con sifonatura leggera, verifica fotoperiodo (6-7h) e mantieni buon flusso sul filtro.'
+      },
+      filamentous: {
+        title: 'Alghe verdi filamentose',
+        cause: 'Squilibrio tra luce, CO₂ e nutrienti (NO₃/PO₄) o accumulo di residui organici.',
+        action: 'Riduci il fotoperiodo di 1-2h, pota le foglie infestate, rimuovi manualmente e rivedi dosaggi fertilizzante.'
+      },
+      bacterial_bloom: {
+        title: 'Nebbia batterica (acqua lattiginosa)',
+        cause: 'Esplosione di batteri eterotrofi (spesso in maturazione o dopo sovradosaggio mangime/batteri).',
+        action: 'Sospendi mangime e fertilizzanti per 24-48h, aumenta ossigenazione/movimento superficiale e monitora NH₃/NO₂.'
+      },
+      gasping: {
+        title: 'Pesci in superficie / boccheggio',
+        cause: 'Possibile ipossia, picco di NH₃/NO₂ o eccesso di CO₂ disciolta.',
+        action: 'Intervento immediato: cambia 30-50% acqua biocondizionata, chiudi/riduci CO₂, orienta l’uscita filtro verso il pelo dell’acqua.'
+      }
+    };
+
     let state = null;
     let charts = {};
     let reminderFilter = 'all';
     let maintFilter = 'all';
 
+    /* =========================================================
+       MOTORE CHIMICO & DIAGNOSTICO (NH3, CO2, NO3, SEMAFORO)
+       ========================================================= */
+    function computeFreeAmmonia(nh3Total, ph, tempC) {
+      if (nh3Total === null || nh3Total === undefined || ph === null || ph === undefined || tempC === null || tempC === undefined) {
+        return null;
+      }
+      const total = Number(nh3Total);
+      const pH = Number(ph);
+      const T = Number(tempC);
+      if (![total, pH, T].every(Number.isFinite)) return null;
+
+      const pKa = 0.09018 + (2729.92 / (T + 273.15));
+      const alpha = 1 / (1 + Math.pow(10, pKa - pH));
+      const freeNH3 = total * alpha;
+
+      let status = 'Sicuro';
+      let badgeClass = 'bg-emerald-100 text-emerald-800';
+      if (freeNH3 > 0.05) {
+        status = 'Tossico';
+        badgeClass = 'bg-rose-100 text-rose-800';
+      } else if (freeNH3 >= 0.02) {
+        status = 'Attenzione';
+        badgeClass = 'bg-amber-100 text-amber-800';
+      }
+
+      return { pKa, alpha, freeNH3, status, badgeClass };
+    }
+
+    function computeEstimatedCO2(ph, kh) {
+      if (ph === null || ph === undefined || kh === null || kh === undefined) return null;
+      const pH = Number(ph);
+      const KH = Number(kh);
+      if (!Number.isFinite(pH) || !Number.isFinite(KH) || KH <= 0) return null;
+
+      const co2 = 3 * KH * Math.pow(10, 7 - pH);
+      let status = 'Ottimale';
+      let badgeClass = 'bg-emerald-100 text-emerald-800';
+      if (co2 < 10) {
+        status = 'Bassa';
+        badgeClass = 'bg-sky-100 text-sky-800';
+      } else if (co2 > 30) {
+        status = 'Alta / Rischio';
+        badgeClass = 'bg-rose-100 text-rose-800';
+      }
+      return { co2, status, badgeClass };
+    }
+
+    function computeNO3ChangeAdvice(no3Current, no3Target, netLiters) {
+      if (no3Current === null || no3Current === undefined || !Number.isFinite(Number(no3Current))) {
+        return { text: 'Registra un test con NO₃ per calcolare quota e litri di cambio.', tone: 'info' };
+      }
+      const curr = Number(no3Current);
+      const target = Number(no3Target) || 20;
+      const liters = Number(netLiters) || 20;
+
+      if (curr <= target) {
+        return {
+          text: `NO₃ attuale (${curr} mg/L) già sotto o in target (≤ ${target} mg/L). Nessun cambio correttivo necessario.`,
+          tone: 'ok'
+        };
+      }
+
+      const fraction = (curr - target) / curr;
+      const pct = Math.round(fraction * 100);
+      const changeL = (liters * fraction).toFixed(1).replace(/\.0$/, '');
+
+      if (fraction > 0.5) {
+        const halfPct = Math.round((1 - Math.sqrt(target / curr)) * 100);
+        const halfL = (liters * (halfPct / 100)).toFixed(1).replace(/\.0$/, '');
+        return {
+          text: `Quota teorica ${pct}% (${changeL} L su ${liters} L). Valore elevato: consigliata una serie di 2 cambi parziali da ~${halfPct}% (${halfL} L cad.) per non stressare fauna e filtro.`,
+          tone: 'warn'
+        };
+      }
+
+      return {
+        text: `Cambio consigliato: ${pct}% (${changeL} L su ${liters} L netti) per portare NO₃ da ${curr} a ~${target} mg/L.`,
+        tone: 'warn'
+      };
+    }
+
+    function evaluateFaunaTrafficLight(sortedTests, targets) {
+      const cutoffMs = Date.now() - 7 * 24 * 60 * 60 * 1000;
+      const recent = sortedTests.filter(t => new Date(t.dateTime).getTime() >= cutoffMs);
+
+      if (recent.length === 0) {
+        return {
+          level: 'GIALLO',
+          badgeClass: 'bg-amber-100 text-amber-800',
+          reasons: ['Nessuna misurazione negli ultimi 7 giorni: esegui test NH₃, NO₂ e temperatura prima dell’inserimento.']
+        };
+      }
+
+      const reasons = [];
+      let isRed = false;
+      let isYellow = false;
+
+      const nh3Vals = recent.map(t => t.nh3).filter(v => v !== null && v !== undefined).map(Number);
+      const no2Vals = recent.map(t => t.no2).filter(v => v !== null && v !== undefined).map(Number);
+      const tempVals = recent.map(t => t.temp).filter(v => v !== null && v !== undefined).map(Number);
+      const phVals = recent.map(t => t.ph).filter(v => v !== null && v !== undefined).map(Number);
+
+      if (nh3Vals.length === 0 || no2Vals.length === 0) {
+        isYellow = true;
+        reasons.push('Mancano rilevazioni NH₃ o NO₂ negli ultimi 7 giorni.');
+      } else {
+        const maxNh3 = Math.max(...nh3Vals);
+        const maxNo2 = Math.max(...no2Vals);
+        if (maxNh3 > 0 || maxNo2 > 0) {
+          isRed = true;
+          reasons.push(`Ciclo non ancora chiuso: max NH₃ ${maxNh3} mg/L, max NO₂ ${maxNo2} mg/L.`);
+        } else {
+          reasons.push('NH₃ e NO₂ a 0 mg/L negli ultimi 7 giorni.');
+        }
+      }
+
+      if (tempVals.length >= 2) {
+        const spread = Math.max(...tempVals) - Math.min(...tempVals);
+        if (spread > 1.5) {
+          isYellow = true;
+          reasons.push(`Escursione termica ${spread.toFixed(1)}°C (> ±1.5°C tollerati).`);
+        } else {
+          reasons.push(`Temperatura stabile (escursione ${spread.toFixed(1)}°C ≤ 1.5°C).`);
+        }
+      } else if (tempVals.length === 1) {
+        isYellow = true;
+        reasons.push('Una sola lettura di temperatura negli ultimi 7 giorni.');
+      }
+
+      const latest = recent[recent.length - 1];
+      if (latest.temp != null && (latest.temp < targets.tMin || latest.temp > targets.tMax)) {
+        isYellow = true;
+        reasons.push(`Ultima temperatura (${latest.temp}°C) fuori target (${targets.tMin}–${targets.tMax}°C).`);
+      }
+      if (phVals.length > 0) {
+        const lastPh = phVals[phVals.length - 1];
+        if (lastPh < targets.phMin || lastPh > targets.phMax) {
+          isYellow = true;
+          reasons.push(`Ultimo pH (${lastPh}) fuori target (${targets.phMin}–${targets.phMax}).`);
+        }
+      }
+
+      if (isRed) return { level: 'ROSSO', badgeClass: 'bg-rose-100 text-rose-800', reasons };
+      if (isYellow) return { level: 'GIALLO', badgeClass: 'bg-amber-100 text-amber-800', reasons };
+      return { level: 'VERDE', badgeClass: 'bg-emerald-100 text-emerald-800', reasons };
+    }
+
+    function renderDiagnosticsPanel(sortedTests, targets) {
+      const lastNh3 = getLastNumericValue(sortedTests, 'nh3');
+      const lastPh = getLastNumericValue(sortedTests, 'ph');
+      const lastTemp = getLastNumericValue(sortedTests, 'temp');
+      const lastKh = getLastNumericValue(sortedTests, 'kh');
+      const lastNo3 = getLastNumericValue(sortedTests, 'no3');
+
+      // NH3 libera
+      const nh3Res = computeFreeAmmonia(lastNh3?.val, lastPh?.val, lastTemp?.val);
+      const nh3Badge = document.getElementById('nh3ToxBadge');
+      const nh3Val = document.getElementById('nh3ToxValue');
+      const nh3Det = document.getElementById('nh3ToxDetail');
+      if (nh3Res) {
+        nh3Badge.textContent = nh3Res.status;
+        nh3Badge.className = `px-2 py-0.5 rounded-md text-[11px] font-bold ${nh3Res.badgeClass}`;
+        nh3Val.textContent = `${nh3Res.freeNH3.toFixed(4)} mg/L`;
+        nh3Det.textContent = `pKa=${nh3Res.pKa.toFixed(2)} • α=${(nh3Res.alpha * 100).toFixed(2)}% (su NH₃/NH₄⁺ ${lastNh3.val}, pH ${lastPh.val}, ${lastTemp.val}°C)`;
+      } else {
+        nh3Badge.textContent = 'N/D';
+        nh3Badge.className = 'px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-200 text-slate-700';
+        nh3Val.textContent = '-- mg/L';
+        nh3Det.textContent = 'Servono NH₃/NH₄⁺, pH e Temperatura dall’ultimo test.';
+      }
+
+      // CO2 disciolta + avviso hardscape
+      const co2Res = computeEstimatedCO2(lastPh?.val, lastKh?.val);
+      const co2Badge = document.getElementById('co2Badge');
+      const co2Val = document.getElementById('co2Value');
+      const co2Det = document.getElementById('co2Detail');
+      const co2Warn = document.getElementById('co2HardscapeWarning');
+
+      if (co2Res) {
+        co2Badge.textContent = co2Res.status;
+        co2Badge.className = `px-2 py-0.5 rounded-md text-[11px] font-bold ${co2Res.badgeClass}`;
+        co2Val.textContent = `${co2Res.co2.toFixed(1)} mg/L`;
+        co2Det.textContent = `Stima da KH ${lastKh.val}°dKH e pH ${lastPh.val}.`;
+      } else {
+        co2Badge.textContent = 'N/D';
+        co2Badge.className = 'px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-200 text-slate-700';
+        co2Val.textContent = '-- mg/L';
+        co2Det.textContent = 'Servono pH e KH dall’ultimo test.';
+      }
+
+      const activeHard = state.hardscape.filter(h => h.selected);
+      const hasTanninsOrSoil = activeHard.some(h =>
+        (h.chem && (h.chem.includes('Tannini') || h.chem.includes('attivo'))) ||
+        (h.name && (h.name.toLowerCase().includes('legno') || h.name.toLowerCase().includes('soil')))
+      );
+      if (hasTanninsOrSoil) {
+        co2Warn.classList.remove('hidden');
+        co2Warn.textContent = 'Avviso: in Allestimento sono attivi legni/tannini o fondi fertili. La stima CO₂ da pH/KH può risultare sovrastimata.';
+      } else {
+        co2Warn.classList.add('hidden');
+      }
+
+      // Consiglio NO3
+      const no3Advice = computeNO3ChangeAdvice(lastNo3?.val, targets.no3Max, state.tank.netLiters);
+      const no3Box = document.getElementById('no3AdviceBox');
+      const no3Txt = document.getElementById('no3AdviceText');
+      no3Box.className = no3Advice.tone === 'ok'
+        ? 'p-3 rounded-xl bg-emerald-50/80 border border-emerald-200 space-y-1'
+        : 'p-3 rounded-xl bg-sky-50/70 border border-sky-200 space-y-1';
+      no3Txt.textContent = no3Advice.text;
+
+      // Semaforo pre-inserimento
+      const light = evaluateFaunaTrafficLight(sortedTests, targets);
+      const lightBadge = document.getElementById('faunaLightBadge');
+      const lightReasons = document.getElementById('faunaLightReasons');
+      lightBadge.textContent = light.level;
+      lightBadge.className = `px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${light.badgeClass}`;
+      lightReasons.innerHTML = light.reasons.map(r => `<li>${r}</li>`).join('');
+
+      renderSymptomDiagnosis();
+    }
+
+    window.renderSymptomDiagnosis = function() {
+      const key = document.getElementById('symptomSelect')?.value || 'diatoms';
+      const item = SYMPTOM_CATALOG[key] || SYMPTOM_CATALOG.diatoms;
+      document.getElementById('symptomTitle').textContent = item.title;
+      document.getElementById('symptomCause').textContent = `Diagnosi: ${item.cause}`;
+      document.getElementById('symptomAction').textContent = `Azione: ${item.action}`;
+    };
+
+    window.saveSymptomToMaintenanceLog = async function() {
+      if (!state) return;
+      const key = document.getElementById('symptomSelect').value;
+      const item = SYMPTOM_CATALOG[key] || SYMPTOM_CATALOG.diatoms;
+      const todayDate = new Date().toISOString().split('T')[0];
+
+      state.maintenanceEvents.push({
+        id: 'maint-' + Date.now(),
+        type: 'Diagnosi / Problema',
+        date: todayDate,
+        liters: null,
+        dose: '',
+        withWaterChange: false,
+        desc: `${item.title} — ${item.action}`
+      });
+
+      await persistState();
+      renderApp();
+      showToast('Diagnosi salvata nel Diario Interventi!', 'success');
+    };
+
+    /* =========================================================
+       AUTH FIREBASE & SESSIONE
+       ========================================================= */
     window.effettuaAccesso = async function(e) {
       if (e) e.preventDefault();
       const email = document.getElementById('email').value.trim();
@@ -1565,15 +1924,7 @@
         const roomCode = generateRoomCode();
         localStorage.setItem(ACTIVE_ROOM_KEY, roomCode);
 
-        state = buildEmptyTankState({
-          name,
-          netLiters,
-          grossLiters,
-          startDate,
-          dimensions,
-          management
-        });
-
+        state = buildEmptyTankState({ name, netLiters, grossLiters, startDate, dimensions, management });
         localStorage.setItem(LOCAL_STATE_KEY, JSON.stringify(state));
         showMainShell();
 
@@ -1687,9 +2038,6 @@
       return (new Date(now - tz)).toISOString().slice(0, 16);
     }
 
-    /* =========================================================
-       CONTROLLO RAPIDO TEMPERATURA (PULSANTI + LIBERO)
-       ========================================================= */
     window.quickLogTemperature = async function(tempVal) {
       if (!state) return;
       const numericTemp = Number(tempVal);
@@ -1699,13 +2047,7 @@
         id: 'test-' + Date.now(),
         dateTime: getLocalNowISO(),
         temp: numericTemp,
-        ph: null,
-        gh: null,
-        kh: null,
-        nh3: null,
-        no2: null,
-        no3: null,
-        tds: null,
+        ph: null, gh: null, kh: null, nh3: null, no2: null, no3: null, tds: null,
         visualStatus: 'Rilevazione rapida temperatura',
         notes: 'Controllo termometro'
       };
@@ -1734,9 +2076,6 @@
       await window.quickLogTemperature(val);
     };
 
-    /* =========================================================
-       REGISTRO RAPIDO GESTIONE & DOSAGGI (FERT / MANGIME / BIOCOND / BATTERI)
-       ========================================================= */
     window.selectQuickCareCategory = function(category) {
       document.getElementById('quickCareCategory').value = category;
       const styles = {
@@ -1747,20 +2086,13 @@
       };
       document.querySelectorAll('.care-cat-btn').forEach(btn => {
         const cat = btn.dataset.care;
-        if (cat === category) {
-          btn.className = `care-cat-btn active py-2 px-2.5 rounded-xl border ${styles[cat]} text-xs font-bold text-center transition`;
-        } else {
-          btn.className = 'care-cat-btn py-2 px-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-bold text-center transition';
-        }
+        btn.className = cat === category
+          ? `care-cat-btn active py-2 px-2.5 rounded-xl border ${styles[cat]} text-xs font-bold text-center transition`
+          : 'care-cat-btn py-2 px-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-bold text-center transition';
       });
 
-      // Se seleziona Biocondizionatore o Batteri, suggerisce automaticamente l'abbinamento al cambio acqua
       const wcCheckbox = document.getElementById('quickCareWithWaterChange');
-      if (category === 'Biocondizionatore' || category === 'Batteri') {
-        wcCheckbox.checked = true;
-      } else {
-        wcCheckbox.checked = false;
-      }
+      wcCheckbox.checked = (category === 'Biocondizionatore' || category === 'Batteri');
       toggleQuickWaterChangeInput();
     };
 
@@ -1796,7 +2128,6 @@
       const waterLiters = withWaterChange ? (Number(document.getElementById('quickCareWaterLiters').value) || null) : null;
       const todayDate = new Date().toISOString().split('T')[0];
 
-      // Se abbinato a cambio acqua, registra anche il cambio acqua nella stessa data
       if (withWaterChange) {
         state.maintenanceEvents.push({
           id: 'maint-' + Date.now() + '-wc',
@@ -1814,8 +2145,8 @@
         type: category,
         date: todayDate,
         liters: waterLiters,
-        dose: dose,
-        withWaterChange: withWaterChange,
+        dose,
+        withWaterChange,
         desc: `${note || category}${dose ? ' • Dose: ' + dose : ''}${withWaterChange ? ' (al cambio acqua' + (waterLiters ? ' ' + waterLiters + 'L' : '') + ')' : ''}`
       });
 
@@ -1826,9 +2157,6 @@
       showToast(`${category}${withWaterChange ? ' + Cambio acqua' : ''} registrato!`, 'success');
     };
 
-    /* =========================================================
-       TARGET DINAMICI & VALUTAZIONE SALUTE
-       ========================================================= */
     function computeAutoTargets() {
       const activeSpecies = state.species.filter(s => s.selected);
       const activeHardscape = state.hardscape.filter(h => h.selected);
@@ -1844,13 +2172,10 @@
       const hasActiveSoil = activeHardscape.some(h => h.chem && h.chem.includes('attivo'));
 
       if (activeSpecies.length === 0) {
-        let base = {
-          tMin: 22, tMax: 25,
-          phMin: 6.5, phMax: 7.5,
-          ghMin: 5, ghMax: 12,
-          khMin: 3, khMax: 8,
-          nh3Max: 0, no2Max: 0, no3Max: 25,
-          tdsMin: 150, tdsMax: 400
+        const base = {
+          tMin: 22, tMax: 25, phMin: 6.5, phMax: 7.5,
+          ghMin: 5, ghMax: 12, khMin: 3, khMax: 8,
+          nh3Max: 0, no2Max: 0, no3Max: 25, tdsMin: 150, tdsMax: 400
         };
         if (hasActiveSoil) {
           base.phMin = 6.0; base.phMax = 6.8; base.khMin = 0; base.khMax = 3;
@@ -1873,13 +2198,6 @@
       if (ghMin > ghMax) alerts.push(`Conflitto GH: durezza incompatibile (${ghMin} vs ${ghMax} °dGH).`);
       if (khMin > khMax) alerts.push(`Conflitto KH: durezza carbonatica incompatibile (${khMin} vs ${khMax} °dKH).`);
 
-      if (hasCalcareous && phMax <= 7.0) {
-        alerts.push(`Attenzione Hardscape: hai selezionato una roccia calcarea che alzerà GH/KH e pH, ma hai scelto specie d'acqua tenera/acida.`);
-      }
-      if (hasActiveSoil && phMin >= 7.2) {
-        alerts.push(`Attenzione Fondo: un fondo fertile attivo assorbe KH e abbassa il pH, in contrasto con specie d'acqua alcalina.`);
-      }
-
       const finalGhMin = ghMin <= ghMax ? ghMin : Math.round((ghMin + ghMax) / 2 - 1);
       const finalGhMax = ghMin <= ghMax ? ghMax : Math.round((ghMin + ghMax) / 2 + 1);
 
@@ -1893,11 +2211,8 @@
           ghMax: finalGhMax,
           khMin: khMin <= khMax ? khMin : Math.round((khMin + khMax) / 2 - 1),
           khMax: khMin <= khMax ? khMax : Math.round((khMin + khMax) / 2 + 1),
-          nh3Max: 0,
-          no2Max: 0,
-          no3Max,
-          tdsMin: Math.round(finalGhMin * 25),
-          tdsMax: Math.round(finalGhMax * 35)
+          nh3Max: 0, no2Max: 0, no3Max,
+          tdsMin: Math.round(finalGhMin * 25), tdsMax: Math.round(finalGhMax * 35)
         },
         alerts,
         isCustomManual: false
@@ -1907,11 +2222,7 @@
     function getEffectiveTargets() {
       const autoRes = computeAutoTargets();
       if (state.manualTargets) {
-        return {
-          targets: { ...state.manualTargets },
-          alerts: autoRes.alerts,
-          isCustomManual: true
-        };
+        return { targets: { ...state.manualTargets }, alerts: autoRes.alerts, isCustomManual: true };
       }
       return autoRes;
     }
@@ -2147,7 +2458,6 @@
       const sortedTests = [...state.tests].sort((a, b) => a.dateTime.localeCompare(b.dateTime));
       const latestTest = sortedTests.length ? sortedTests[sortedTests.length - 1] : null;
 
-      // Badge riepilogo rapido temperatura & interventi mese
       const lastTempObj = getLastNumericValue(sortedTests, 'temp');
       const qtBadge = document.getElementById('quickTempLastBadge');
       if (qtBadge) {
@@ -2204,7 +2514,6 @@
         document.getElementById('kpiCycleSub').textContent = 'Ciclaggio completato • Regime ordinario';
       }
 
-      // Ultimo valore disponibile per ciascun parametro + delta vs precedente
       const lastPhObj = getLastNumericValue(sortedTests, 'ph');
       const lastNo2Obj = getLastNumericValue(sortedTests, 'no2');
       const lastGhObj = getLastNumericValue(sortedTests, 'gh');
@@ -2231,6 +2540,7 @@
         document.getElementById('kpiLastExtra').textContent = 'GH: -- • KH: -- • NO₃: --';
       }
 
+      renderDiagnosticsPanel(sortedTests, targets);
       renderTargetSection(targets, isCustomManual);
       renderMeansBar(sortedTests, targets);
 
@@ -2325,7 +2635,6 @@
       }
     }
 
-    /* Costruisce annotazioni verticali sul grafico per intrecciare gli interventi con i test */
     function buildEventAnnotationsForTimeline(sortedTests, showLabels = true) {
       const showMarkersCheckbox = document.getElementById('toggleEventMarkersCheckbox');
       if (showMarkersCheckbox && !showMarkersCheckbox.checked) return {};
@@ -2336,11 +2645,10 @@
 
       state.maintenanceEvents.forEach((ev, idx) => {
         if (!ev.date) return;
-        // Trova l'indice sull'asse X più vicino alla data dell'intervento
         let targetIdx = testDates.findIndex(d => d >= ev.date);
         if (targetIdx === -1) targetIdx = testDates.length - 1;
 
-        let color = '#0284c7'; // Cambio / Biocondizionatore
+        let color = '#0284c7';
         let shortIcon = '💧';
         if (ev.type.includes('Fertilizz')) { color = '#059669'; shortIcon = '🌿'; }
         else if (ev.type.includes('Alimentaz')) { color = '#d97706'; shortIcon = '🍤'; }
@@ -2412,49 +2720,10 @@
           data: {
             labels,
             datasets: [
-              {
-                label: 'Indice Salute (%)',
-                data: healthSeries,
-                borderColor: '#0d9488',
-                backgroundColor: 'rgba(13, 148, 136, 0.10)',
-                borderWidth: 3,
-                fill: true,
-                spanGaps: true,
-                tension: 0.3,
-                yAxisID: 'yHealth',
-                pointRadius: 5
-              },
-              {
-                label: 'NH₃ (mg/L)',
-                data: nh3Series,
-                borderColor: '#e11d48',
-                borderWidth: 2,
-                borderDash: [4, 4],
-                spanGaps: true,
-                tension: 0.25,
-                yAxisID: 'yToxins',
-                pointRadius: 4
-              },
-              {
-                label: 'NO₂ (mg/L)',
-                data: no2Series,
-                borderColor: '#d97706',
-                borderWidth: 2.5,
-                spanGaps: true,
-                tension: 0.25,
-                yAxisID: 'yToxins',
-                pointRadius: 4
-              },
-              {
-                label: 'NO₃ (mg/L)',
-                data: no3Series,
-                borderColor: '#2563eb',
-                borderWidth: 2,
-                spanGaps: true,
-                tension: 0.25,
-                yAxisID: 'yNo3',
-                pointRadius: 4
-              }
+              { label: 'Indice Salute (%)', data: healthSeries, borderColor: '#0d9488', backgroundColor: 'rgba(13, 148, 136, 0.10)', borderWidth: 3, fill: true, spanGaps: true, tension: 0.3, yAxisID: 'yHealth', pointRadius: 5 },
+              { label: 'NH₃ (mg/L)', data: nh3Series, borderColor: '#e11d48', borderWidth: 2, borderDash: [4, 4], spanGaps: true, tension: 0.25, yAxisID: 'yToxins', pointRadius: 4 },
+              { label: 'NO₂ (mg/L)', data: no2Series, borderColor: '#d97706', borderWidth: 2.5, spanGaps: true, tension: 0.25, yAxisID: 'yToxins', pointRadius: 4 },
+              { label: 'NO₃ (mg/L)', data: no3Series, borderColor: '#2563eb', borderWidth: 2, spanGaps: true, tension: 0.25, yAxisID: 'yNo3', pointRadius: 4 }
             ]
           },
           options: {
@@ -2467,18 +2736,8 @@
             },
             scales: {
               x: { ticks: { color: '#64748b', font: { size: 11 } }, grid: { color: '#f1f5f9' } },
-              yHealth: {
-                type: 'linear', position: 'left', min: 0, max: 100,
-                title: { display: true, text: 'Salute (%)', color: '#0d9488', font: { size: 11 } },
-                ticks: { color: '#0d9488' },
-                grid: { color: '#f1f5f9' }
-              },
-              yToxins: {
-                type: 'linear', position: 'right', min: 0, suggestedMax: 1.0,
-                title: { display: true, text: 'NH₃ / NO₂ (mg/L)', color: '#d97706', font: { size: 11 } },
-                ticks: { color: '#d97706' },
-                grid: { drawOnChartArea: false }
-              },
+              yHealth: { type: 'linear', position: 'left', min: 0, max: 100, title: { display: true, text: 'Salute (%)', color: '#0d9488', font: { size: 11 } }, ticks: { color: '#0d9488' }, grid: { color: '#f1f5f9' } },
+              yToxins: { type: 'linear', position: 'right', min: 0, suggestedMax: 1.0, title: { display: true, text: 'NH₃ / NO₂ (mg/L)', color: '#d97706', font: { size: 11 } }, ticks: { color: '#d97706' }, grid: { drawOnChartArea: false } },
               yNo3: { type: 'linear', position: 'right', min: 0, suggestedMax: 40, display: false }
             }
           }
@@ -2491,9 +2750,7 @@
         const meanVal = computeMean(series);
 
         const badge = document.getElementById(`mean-badge-${key}`);
-        if (badge) {
-          badge.textContent = meanVal !== null ? `Media: ${meanVal.toFixed(decimals)}` : 'Media: --';
-        }
+        if (badge) badge.textContent = meanVal !== null ? `Media: ${meanVal.toFixed(decimals)}` : 'Media: --';
 
         const annotations = {
           ...compactEventAnnotations,
@@ -2509,46 +2766,22 @@
         };
 
         if (meanVal !== null) {
-          annotations.meanLine = {
-            type: 'line',
-            yMin: meanVal,
-            yMax: meanVal,
-            borderColor: '#0f172a',
-            borderWidth: 1.2,
-            borderDash: [5, 5]
-          };
+          annotations.meanLine = { type: 'line', yMin: meanVal, yMax: meanVal, borderColor: '#0f172a', borderWidth: 1.2, borderDash: [5, 5] };
         }
 
         charts[canvasId] = new Chart(document.getElementById(canvasId).getContext('2d'), {
           type: 'line',
           data: {
             labels: labels.length ? labels : ['Avvio'],
-            datasets: [{
-              data: series,
-              borderColor: color,
-              backgroundColor: color + '20',
-              borderWidth: 2.5,
-              tension: 0.3,
-              spanGaps: true,
-              pointRadius: 4,
-              pointBackgroundColor: color
-            }]
+            datasets: [{ data: series, borderColor: color, backgroundColor: color + '20', borderWidth: 2.5, tension: 0.3, spanGaps: true, pointRadius: 4, pointBackgroundColor: color }]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: {
-              legend: { display: false },
-              annotation: { annotations }
-            },
+            plugins: { legend: { display: false }, annotation: { annotations } },
             scales: {
               x: { ticks: { color: '#64748b', font: { size: 10 } }, grid: { color: '#f1f5f9' } },
-              y: {
-                suggestedMin: sugMin,
-                suggestedMax: sugMax,
-                ticks: { color: '#475569', font: { size: 10, family: 'JetBrains Mono' } },
-                grid: { color: '#f1f5f9' }
-              }
+              y: { suggestedMin: sugMin, suggestedMax: sugMax, ticks: { color: '#475569', font: { size: 10, family: 'JetBrains Mono' } }, grid: { color: '#f1f5f9' } }
             }
           }
         });
@@ -2590,20 +2823,17 @@
 
     function buildSmartAdviceForTest(record, targets) {
       const warnings = [];
-      if (record.nh3 != null && record.nh3 > targets.nh3Max) {
-        warnings.push(`NH₃ alta (${record.nh3} mg/L): effettua subito un cambio d'acqua 25–30% con biocondizionatore e sospendi il mangime per 24h.`);
+      const nh3Res = computeFreeAmmonia(record.nh3, record.ph, record.temp);
+      if (nh3Res && nh3Res.status === 'Tossico') {
+        warnings.push(`NH₃ libera TOSSICA (${nh3Res.freeNH3.toFixed(3)} mg/L): cambio d'acqua immediato 30% e stop mangime.`);
+      } else if (record.nh3 != null && record.nh3 > targets.nh3Max) {
+        warnings.push(`NH₃ alta (${record.nh3} mg/L): effettua un cambio d'acqua 25–30% con biocondizionatore.`);
       }
       if (record.no2 != null && record.no2 > targets.no2Max) {
         warnings.push(`NO₂ rilevati (${record.no2} mg/L): cambio d'acqua parziale immediato, ossigenazione e dose di batteri.`);
       }
       if (record.no3 != null && record.no3 > targets.no3Max) {
-        warnings.push(`NO₃ oltre target (${record.no3} mg/L): programma un cambio d'acqua e riduci leggermente mangime o fertilizzazione.`);
-      }
-      if (record.ph != null && (record.ph < targets.phMin || record.ph > targets.phMax)) {
-        warnings.push(`pH (${record.ph}) fuori range ideale (${targets.phMin}–${targets.phMax}).`);
-      }
-      if (record.gh != null && (record.gh < targets.ghMin || record.gh > targets.ghMax)) {
-        warnings.push(`GH (${record.gh}) fuori range ideale (${targets.ghMin}–${targets.ghMax} °dGH): verifica il taglio osmosi/rubinetto.`);
+        warnings.push(`NO₃ oltre target (${record.no3} mg/L): programma un cambio d'acqua e riduci mangime/fertilizzante.`);
       }
       return warnings;
     }
@@ -2634,11 +2864,8 @@
         state.tests.push(record);
         const { targets } = getEffectiveTargets();
         const advice = buildSmartAdviceForTest(record, targets);
-        if (advice.length > 0) {
-          showToast(advice[0], 'error');
-        } else {
-          showToast('Misurazione registrata e tutti i parametri misurati sono nei target!', 'success');
-        }
+        if (advice.length > 0) showToast(advice[0], 'error');
+        else showToast('Misurazione registrata e tutti i parametri misurati sono nei target!', 'success');
       }
 
       await persistState();
@@ -2685,7 +2912,6 @@
       initFormDefaults();
     };
 
-    /* Trova gli interventi effettuati nello stesso giorno o nelle 48h prima del test */
     function getCorrelatedEventsForTest(testDateTime) {
       if (!state || !state.maintenanceEvents.length) return [];
       const testDay = new Date(testDateTime.split('T')[0] + 'T00:00:00');
@@ -2779,35 +3005,23 @@
 
       state.maintenanceEvents.push({
         id: 'maint-' + Date.now(),
-        type,
-        date,
-        liters,
-        dose,
+        type, date, liters, dose,
         withWaterChange: type === "Cambio d'acqua",
         desc
       });
 
-      // Se è un cambio d'acqua e sono spuntati Biocondizionatore o Batteri, crea i relativi eventi collegati
       if (type === "Cambio d'acqua") {
         if (document.getElementById('maintAddBiocond').checked) {
           state.maintenanceEvents.push({
             id: 'maint-' + (Date.now() + 1),
-            type: 'Biocondizionatore',
-            date,
-            liters,
-            dose,
-            withWaterChange: true,
+            type: 'Biocondizionatore', date, liters, dose, withWaterChange: true,
             desc: `Biocondizionatore dosato al cambio acqua${liters ? ' (' + liters + 'L)' : ''}`
           });
         }
         if (document.getElementById('maintAddBatteri').checked) {
           state.maintenanceEvents.push({
             id: 'maint-' + (Date.now() + 2),
-            type: 'Batteri',
-            date,
-            liters,
-            dose: '',
-            withWaterChange: true,
+            type: 'Batteri', date, liters, dose: '', withWaterChange: true,
             desc: `Batteri attivatori dosati al cambio acqua${liters ? ' (' + liters + 'L)' : ''}`
           });
         }
@@ -2860,6 +3074,7 @@
         else if (ev.type.includes('Alimentaz')) badgeStyle = 'bg-amber-50 border-amber-200 text-amber-900';
         else if (ev.type.includes('Biocond') || ev.type.includes('Cambio')) badgeStyle = 'bg-sky-50 border-sky-200 text-sky-800';
         else if (ev.type.includes('Batteri')) badgeStyle = 'bg-purple-50 border-purple-200 text-purple-800';
+        else if (ev.type.includes('Diagnosi')) badgeStyle = 'bg-rose-50 border-rose-200 text-rose-800';
 
         return `
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start justify-between gap-3">
