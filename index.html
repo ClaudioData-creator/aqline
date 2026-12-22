@@ -83,8 +83,8 @@
       <h3 id="confirmTitle" class="text-lg font-bold text-slate-900 mb-2">Conferma</h3>
       <p id="confirmMessage" class="text-sm text-slate-600 mb-6">Vuoi procedere con questa operazione?</p>
       <div class="flex justify-end gap-2.5">
-        <button id="confirmCancelBtn" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">Annulla</button>
-        <button id="confirmOkBtn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition">Conferma</button>
+        <button id="confirmCancelBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">Annulla</button>
+        <button id="confirmOkBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition">Conferma</button>
       </div>
     </div>
   </div>
@@ -130,7 +130,7 @@
     <div id="welcomeScreen" class="hidden min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-sky-50 via-white to-cyan-50">
       <div class="max-w-3xl w-full space-y-6">
         <div class="flex justify-end">
-          <button onclick="effettuaLogout()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 border border-slate-200 text-xs font-semibold text-slate-600 hover:text-rose-700 transition">
+          <button type="button" onclick="effettuaLogout()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 border border-slate-200 text-xs font-semibold text-slate-600 hover:text-rose-700 transition">
             Esci dall'account
           </button>
         </div>
@@ -258,16 +258,16 @@
                 <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
                 <span id="syncStatusLabel">Connessione...</span>
               </div>
-              <button onclick="copySyncCode()" id="headerSyncCodeBtn" title="Copia Codice Vasca" class="px-2.5 py-1 rounded-lg bg-white hover:bg-sky-50 border border-sky-200 text-xs font-mono font-bold text-brand-700 transition">
+              <button type="button" onclick="copySyncCode()" id="headerSyncCodeBtn" title="Copia Codice Vasca" class="px-2.5 py-1 rounded-lg bg-white hover:bg-sky-50 border border-sky-200 text-xs font-mono font-bold text-brand-700 transition">
                 AQUA-XXXX
               </button>
             </div>
 
-            <button onclick="toggleWidgetMode()" class="px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-900 text-xs font-bold transition">
+            <button type="button" onclick="toggleWidgetMode()" class="px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-900 text-xs font-bold transition">
               Widget ?widget=1
             </button>
 
-            <button onclick="exportBackupJSON()" class="px-3 py-2 rounded-xl bg-white hover:bg-sky-50 border border-slate-200 text-slate-700 text-xs font-semibold transition">
+            <button type="button" onclick="exportBackupJSON()" class="px-3 py-2 rounded-xl bg-white hover:bg-sky-50 border border-slate-200 text-slate-700 text-xs font-semibold transition">
               Backup
             </button>
 
@@ -276,7 +276,7 @@
               <input type="file" accept=".json" class="hidden" onchange="importBackupJSON(event)" />
             </label>
 
-            <button onclick="effettuaLogout()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold transition">
+            <button type="button" onclick="effettuaLogout()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold transition">
               Esci
             </button>
           </div>
@@ -284,19 +284,19 @@
 
         <nav class="max-w-7xl mx-auto px-4 pb-2.5 overflow-x-auto">
           <div class="flex items-center gap-1.5 min-w-max">
-            <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-pill active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-sky-50 transition">
+            <button type="button" onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-pill active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-sky-50 transition">
               Dashboard & Grafici
             </button>
-            <button onclick="switchTab('tests')" data-tab="tests" class="nav-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-sky-50 transition">
+            <button type="button" onclick="switchTab('tests')" data-tab="tests" class="nav-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-sky-50 transition">
               Test Acqua
             </button>
-            <button onclick="switchTab('maintenance')" data-tab="maintenance" class="nav-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-sky-50 transition">
+            <button type="button" onclick="switchTab('maintenance')" data-tab="maintenance" class="nav-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-sky-50 transition">
               Diario Interventi & Calcolatori
             </button>
-            <button onclick="switchTab('setup')" data-tab="setup" class="nav-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-sky-50 transition">
+            <button type="button" onclick="switchTab('setup')" data-tab="setup" class="nav-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-sky-50 transition">
               Allestimento, Fauna & Flora
             </button>
-            <button onclick="switchTab('reminders')" data-tab="reminders" class="nav-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-sky-50 transition flex items-center gap-1.5">
+            <button type="button" onclick="switchTab('reminders')" data-tab="reminders" class="nav-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-sky-50 transition flex items-center gap-1.5">
               <span>Promemoria & Sync</span>
               <span id="dueCountBadge" class="px-1.5 py-0.5 text-[10px] font-mono font-bold rounded-full bg-amber-100 text-amber-800">0</span>
             </button>
@@ -306,7 +306,7 @@
 
       <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
 
-        <!-- BARRA RAPIDA (SENZA TASTO CAMBIO ACQUA, CON DETTAGLIO SPECIE DA NUTRIRE + IMMAGINETTA + QUANTITÀ) -->
+        <!-- BARRA RAPIDA -->
         <section id="quickWidgetBar" class="lab-card rounded-2xl p-4 sm:p-5 border-l-4 border-l-brand-600 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -326,10 +326,8 @@
             </div>
           </div>
 
-          <!-- Dettaglio specie che devono mangiare oggi -->
           <div id="quickFeedingSpeciesBox" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
 
-          <!-- 3 Tasti Rapidi: Mangime (con specie & quantità), Test, Temperatura -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <button type="button" onclick="widgetLogFeeding()" class="py-3 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-950 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2">
               <span id="quickFeedBtnIcon">🍤</span>
@@ -416,7 +414,7 @@
                 </div>
                 <p id="kpiNextTitle" class="text-sm font-bold text-slate-900 line-clamp-2">Configura fauna e registra il primo test</p>
               </div>
-              <button onclick="switchTab('reminders')" class="mt-3 w-full py-1.5 px-3 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 text-xs font-semibold transition">
+              <button type="button" onclick="switchTab('reminders')" class="mt-3 w-full py-1.5 px-3 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 text-xs font-semibold transition">
                 Apri scadenziario →
               </button>
             </div>
@@ -583,8 +581,8 @@
                 <p id="targetSourceSummary" class="text-xs text-slate-500 mt-0.5">Nessuna specie selezionata: valori neutri di riferimento.</p>
               </div>
               <div class="flex items-center gap-2 flex-wrap">
-                <button onclick="recalculateTargetsAuto()" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 text-xs font-semibold transition">Ricalcola da Fauna/Flora</button>
-                <button onclick="toggleEditTargetsModal()" class="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">Modifica Valori Ideali</button>
+                <button type="button" onclick="recalculateTargetsAuto()" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 text-xs font-semibold transition">Ricalcola da Fauna/Flora</button>
+                <button type="button" onclick="toggleEditTargetsModal()" class="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">Modifica Valori Ideali</button>
               </div>
             </div>
             <div id="targetCardsGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
@@ -660,7 +658,7 @@
                   <input type="checkbox" id="toggleEventMarkersCheckbox" checked onchange="renderApp()" class="w-3.5 h-3.5 accent-brand-600 rounded" />
                   <span>Mostra eventi sui grafici</span>
                 </label>
-                <button onclick="switchTab('tests')" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs shadow-xs transition">+ Registra Test Acqua</button>
+                <button type="button" onclick="switchTab('tests')" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs shadow-xs transition">+ Registra Test Acqua</button>
               </div>
             </div>
 
@@ -668,7 +666,7 @@
 
             <div id="generalChartEmptyState" class="hidden py-12 px-4 text-center bg-sky-50/50 rounded-2xl border border-dashed border-sky-200">
               <p class="text-sm font-bold text-slate-700">Nessuna misurazione ancora registrata</p>
-              <button onclick="switchTab('tests')" class="mt-4 px-4 py-2 rounded-xl bg-sky-700 text-white text-xs font-bold">Inserisci Prima Rilevazione</button>
+              <button type="button" onclick="switchTab('tests')" class="mt-4 px-4 py-2 rounded-xl bg-sky-700 text-white text-xs font-bold">Inserisci Prima Rilevazione</button>
             </div>
 
             <div id="generalChartContainer" class="relative w-full h-72 sm:h-80">
@@ -676,7 +674,7 @@
             </div>
           </div>
 
-          <!-- Grafici singoli (7 parametri, senza NH3) -->
+          <!-- Grafici singoli -->
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="lab-card rounded-2xl p-4">
               <div class="flex justify-between items-center mb-2">
@@ -738,7 +736,7 @@
                 <h2 id="testFormTitle" class="text-lg font-bold text-slate-900">Registra Nuova Misurazione Acqua</h2>
                 <p class="text-xs text-slate-500">Compila solo i parametri misurati; i campi vuoti vengono ignorati.</p>
               </div>
-              <button id="cancelEditTestBtn" onclick="resetTestForm()" class="hidden px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">Annulla Modifica</button>
+              <button id="cancelEditTestBtn" type="button" onclick="resetTestForm()" class="hidden px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">Annulla Modifica</button>
             </div>
 
             <form id="testForm" onsubmit="saveWaterTest(event)" class="space-y-4">
@@ -803,7 +801,7 @@
               </div>
 
               <div class="flex justify-end">
-                <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-xs transition">Salva Misurazione</button>
+                <button type="submit" id="saveTestBtn" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-xs transition">Salva Misurazione</button>
               </div>
             </form>
           </div>
@@ -900,11 +898,11 @@
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <h3 class="text-base font-bold text-slate-900">Cronologia Interventi</h3>
                   <div class="flex flex-wrap gap-1.5" id="maintFilterPills">
-                    <button onclick="setMaintFilter('all')" data-mfilter="all" class="mfilter-btn px-2.5 py-1 rounded-lg bg-sky-700 text-white text-[11px] font-bold">Tutti</button>
-                    <button onclick="setMaintFilter('water')" data-mfilter="water" class="mfilter-btn px-2.5 py-1 rounded-lg bg-sky-50 text-sky-900 text-[11px] font-semibold">Cambi / Biocond.</button>
-                    <button onclick="setMaintFilter('fert')" data-mfilter="fert" class="mfilter-btn px-2.5 py-1 rounded-lg bg-sky-50 text-sky-900 text-[11px] font-semibold">Fertilizzante</button>
-                    <button onclick="setMaintFilter('food')" data-mfilter="food" class="mfilter-btn px-2.5 py-1 rounded-lg bg-sky-50 text-sky-900 text-[11px] font-semibold">Mangime</button>
-                    <button onclick="setMaintFilter('bact')" data-mfilter="bact" class="mfilter-btn px-2.5 py-1 rounded-lg bg-sky-50 text-sky-900 text-[11px] font-semibold">Batteri</button>
+                    <button type="button" onclick="setMaintFilter('all')" data-mfilter="all" class="mfilter-btn px-2.5 py-1 rounded-lg bg-sky-700 text-white text-[11px] font-bold">Tutti</button>
+                    <button type="button" onclick="setMaintFilter('water')" data-mfilter="water" class="mfilter-btn px-2.5 py-1 rounded-lg bg-sky-50 text-sky-900 text-[11px] font-semibold">Cambi / Biocond.</button>
+                    <button type="button" onclick="setMaintFilter('fert')" data-mfilter="fert" class="mfilter-btn px-2.5 py-1 rounded-lg bg-sky-50 text-sky-900 text-[11px] font-semibold">Fertilizzante</button>
+                    <button type="button" onclick="setMaintFilter('food')" data-mfilter="food" class="mfilter-btn px-2.5 py-1 rounded-lg bg-sky-50 text-sky-900 text-[11px] font-semibold">Mangime</button>
+                    <button type="button" onclick="setMaintFilter('bact')" data-mfilter="bact" class="mfilter-btn px-2.5 py-1 rounded-lg bg-sky-50 text-sky-900 text-[11px] font-semibold">Batteri</button>
                   </div>
                 </div>
                 <div id="maintenanceEventsList" class="space-y-2.5"></div>
@@ -954,7 +952,7 @@
           <div class="lab-card rounded-2xl p-5 sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <h2 class="text-base sm:text-lg font-bold text-slate-900">Dati Principali Vasca</h2>
-              <button onclick="saveTankGeneralSettings()" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs transition">Salva Dati Vasca</button>
+              <button type="button" onclick="saveTankGeneralSettings()" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs transition">Salva Dati Vasca</button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
               <div>
@@ -1024,7 +1022,7 @@
             </div>
           </div>
 
-          <!-- FAUNA CON PROSSIMO CAMBIO ACQUA, RISCHIO MATURAZIONE E PIANO ALIMENTAZIONE -->
+          <!-- FAUNA -->
           <div class="lab-card rounded-2xl p-5 sm:p-6 space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -1151,7 +1149,7 @@
               <p class="text-xs font-bold text-slate-800">Gestione Profilo Vasca</p>
               <p class="text-[11px] text-slate-500">Disconnettiti per creare o collegare un'altra vasca.</p>
             </div>
-            <button onclick="confirmDisconnectTank()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold transition">Esci / Cambia Vasca</button>
+            <button type="button" onclick="confirmDisconnectTank()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold transition">Esci / Cambia Vasca</button>
           </div>
         </section>
 
@@ -1173,7 +1171,7 @@
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Codice di Questa Vasca</label>
                 <div class="flex gap-2">
                   <input type="text" id="syncCodeDisplayInput" readonly class="flex-1 rounded-xl bg-sky-50 border border-slate-200 px-3 py-2 text-sm font-mono font-bold text-brand-700 select-all" />
-                  <button onclick="copySyncCode()" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition whitespace-nowrap">Copia Codice</button>
+                  <button type="button" onclick="copySyncCode()" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition whitespace-nowrap">Copia Codice</button>
                 </div>
               </div>
               <div>
@@ -1210,14 +1208,14 @@
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <h2 class="text-base sm:text-lg font-bold text-slate-900">Piano Controlli & Promemoria</h2>
                 <div class="flex items-center gap-2">
-                  <button onclick="requestNotifications()" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 text-xs font-semibold transition">Attiva Notifiche</button>
-                  <button onclick="exportCalendarICS()" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-900 text-xs font-bold transition">Esporta .ICS</button>
+                  <button type="button" onclick="requestNotifications()" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 text-xs font-semibold transition">Attiva Notifiche</button>
+                  <button type="button" onclick="exportCalendarICS()" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-900 text-xs font-bold transition">Esporta .ICS</button>
                 </div>
               </div>
               <div class="flex gap-2">
-                <button onclick="setReminderFilter('all')" id="remTab-all" class="px-3 py-1 rounded-lg bg-sky-700 text-white text-xs font-bold">Tutti</button>
-                <button onclick="setReminderFilter('pending')" id="remTab-pending" class="px-3 py-1 rounded-lg bg-sky-50 text-sky-900 text-xs font-semibold">Da fare</button>
-                <button onclick="setReminderFilter('done')" id="remTab-done" class="px-3 py-1 rounded-lg bg-sky-50 text-sky-900 text-xs font-semibold">Completati</button>
+                <button type="button" onclick="setReminderFilter('all')" id="remTab-all" class="px-3 py-1 rounded-lg bg-sky-700 text-white text-xs font-bold">Tutti</button>
+                <button type="button" onclick="setReminderFilter('pending')" id="remTab-pending" class="px-3 py-1 rounded-lg bg-sky-50 text-sky-900 text-xs font-semibold">Da fare</button>
+                <button type="button" onclick="setReminderFilter('done')" id="remTab-done" class="px-3 py-1 rounded-lg bg-sky-50 text-sky-900 text-xs font-semibold">Completati</button>
               </div>
               <div id="remindersContainer" class="space-y-2.5"></div>
             </div>
@@ -1352,6 +1350,17 @@
       return new Date(dateObj.getTime() - tz).toISOString().split('T')[0];
     }
 
+    function toDatetimeLocalValue(raw) {
+      if (!raw) return getLocalNowISO();
+      if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(raw)) {
+        return raw.slice(0, 16);
+      }
+      const d = new Date(raw);
+      if (Number.isNaN(d.getTime())) return getLocalNowISO();
+      const tz = d.getTimezoneOffset() * 60000;
+      return new Date(d.getTime() - tz).toISOString().slice(0, 16);
+    }
+
     function escapeHTML(str) {
       return String(str ?? '').replace(/[&<>"']/g, m => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -1443,7 +1452,7 @@
     }
 
     /* =========================================================
-       WIDGET RAPIDO & AZIONI RAPIDE (NO CAMBIO ACQUA)
+       WIDGET RAPIDO & AZIONI RAPIDE
        ========================================================= */
     window.toggleWidgetMode = function() {
       const url = new URL(window.location.href);
@@ -2448,13 +2457,13 @@
 
     function renderMeansBar(sortedTests, targets, maturing) {
       const items = [
-        { label: 'Salute', val: computeMean(sortedTests.map(t => evaluateHealthScore(t, targets, maturing)))?.toFixed(0) + '%' || '--' },
-        { label: 'Temp', val: computeMean(sortedTests.map(t => t.temp))?.toFixed(1) + '°C' || '--' },
-        { label: 'pH', val: computeMean(sortedTests.map(t => t.ph))?.toFixed(2) || '--' },
-        { label: 'GH', val: computeMean(sortedTests.map(t => t.gh))?.toFixed(1) || '--' },
-        { label: 'KH', val: computeMean(sortedTests.map(t => t.kh))?.toFixed(1) || '--' },
-        { label: 'NO₂', val: computeMean(sortedTests.map(t => t.no2))?.toFixed(2) || '--' },
-        { label: 'NO₃', val: computeMean(sortedTests.map(t => t.no3))?.toFixed(1) || '--' }
+        { label: 'Salute', val: computeMean(sortedTests.map(t => evaluateHealthScore(t, targets, maturing))) !== null ? computeMean(sortedTests.map(t => evaluateHealthScore(t, targets, maturing))).toFixed(0) + '%' : '--' },
+        { label: 'Temp', val: computeMean(sortedTests.map(t => t.temp)) !== null ? computeMean(sortedTests.map(t => t.temp)).toFixed(1) + '°C' : '--' },
+        { label: 'pH', val: computeMean(sortedTests.map(t => t.ph)) !== null ? computeMean(sortedTests.map(t => t.ph)).toFixed(2) : '--' },
+        { label: 'GH', val: computeMean(sortedTests.map(t => t.gh)) !== null ? computeMean(sortedTests.map(t => t.gh)).toFixed(1) : '--' },
+        { label: 'KH', val: computeMean(sortedTests.map(t => t.kh)) !== null ? computeMean(sortedTests.map(t => t.kh)).toFixed(1) : '--' },
+        { label: 'NO₂', val: computeMean(sortedTests.map(t => t.no2)) !== null ? computeMean(sortedTests.map(t => t.no2)).toFixed(2) : '--' },
+        { label: 'NO₃', val: computeMean(sortedTests.map(t => t.no3)) !== null ? computeMean(sortedTests.map(t => t.no3)).toFixed(1) : '--' }
       ];
       document.getElementById('meansSummaryBar').innerHTML = items.map(i => `
         <div class="bg-sky-50/50 border border-sky-100 rounded-xl px-3 py-2 flex items-center justify-between">
@@ -2565,33 +2574,50 @@
 
     window.saveWaterTest = async function(e) {
       e.preventDefault();
-      const editId = document.getElementById('editTestId').value;
+      const editId = document.getElementById('editTestId').value.trim();
+      const existing = editId ? state.tests.find(t => String(t.id) === editId) : null;
+
       const record = {
-        id: editId || 'test-' + Date.now(),
-        dateTime: document.getElementById('testDateTime').value,
-        temp: readNumInput('testTemp'), ph: readNumInput('testPh'), gh: readNumInput('testGh'),
-        kh: readNumInput('testKh'), no2: readNumInput('testNo2'), no3: readNumInput('testNo3'),
+        id: existing ? existing.id : ('test-' + Date.now()),
+        dateTime: toDatetimeLocalValue(document.getElementById('testDateTime').value),
+        temp: readNumInput('testTemp'),
+        ph: readNumInput('testPh'),
+        gh: readNumInput('testGh'),
+        kh: readNumInput('testKh'),
+        no2: readNumInput('testNo2'),
+        no3: readNumInput('testNo3'),
         tds: readNumInput('testTds'),
         visualStatus: document.getElementById('testVisualStatus').value,
         notes: document.getElementById('testNotes').value.trim()
       };
-      if (editId) {
-        const i = state.tests.findIndex(t => t.id === editId);
-        if (i !== -1) state.tests[i] = record;
+
+      if (existing) {
+        state.tests = state.tests.map(t => String(t.id) === editId ? record : t);
       } else {
         state.tests.push(record);
       }
-      await persistState();
-      resetTestForm();
-      renderApp();
-      showToast('Misurazione salvata!', 'success');
+
+      try {
+        await persistState();
+        resetTestForm();
+        renderApp();
+        showToast(existing ? 'Misurazione aggiornata!' : 'Misurazione salvata!', 'success');
+      } catch (err) {
+        resetTestForm();
+        renderApp();
+        showToast('Salvato in locale (verifica sync cloud).', 'info');
+      }
     };
 
     window.editWaterTest = function(id) {
-      const t = state.tests.find(x => x.id === id);
-      if (!t) return;
+      const t = state.tests.find(x => String(x.id) === String(id));
+      if (!t) {
+        showToast('Misurazione non trovata.', 'error');
+        return;
+      }
       document.getElementById('editTestId').value = t.id;
-      document.getElementById('testDateTime').value = t.dateTime;
+      document.getElementById('testDateTime').value = toDatetimeLocalValue(t.dateTime);
+      updateTestDayLabel();
       document.getElementById('testTemp').value = t.temp ?? '';
       document.getElementById('testPh').value = t.ph ?? '';
       document.getElementById('testGh').value = t.gh ?? '';
@@ -2601,13 +2627,16 @@
       document.getElementById('testTds').value = t.tds ?? '';
       document.getElementById('testVisualStatus').value = t.visualStatus || 'Acqua cristallina';
       document.getElementById('testNotes').value = t.notes || '';
+      document.getElementById('testFormTitle').textContent = 'Modifica Misurazione Acqua';
+      document.getElementById('saveTestBtn').textContent = 'Aggiorna Misurazione';
       document.getElementById('cancelEditTestBtn').classList.remove('hidden');
       switchTab('tests');
+      document.getElementById('testForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
     window.deleteWaterTest = function(id) {
       openConfirmModal('Elimina Test', 'Eliminare questa misurazione?', async () => {
-        state.tests = state.tests.filter(t => t.id !== id);
+        state.tests = state.tests.filter(t => String(t.id) !== String(id));
         await persistState();
         renderApp();
       });
@@ -2616,6 +2645,8 @@
     window.resetTestForm = function() {
       document.getElementById('testForm').reset();
       document.getElementById('editTestId').value = '';
+      document.getElementById('testFormTitle').textContent = 'Registra Nuova Misurazione Acqua';
+      document.getElementById('saveTestBtn').textContent = 'Salva Misurazione';
       document.getElementById('cancelEditTestBtn').classList.add('hidden');
       initFormDefaults();
     };
@@ -2629,7 +2660,7 @@
       }
       tbody.innerHTML = [...sortedTests].reverse().map(t => {
         const h = evaluateHealthScore(t, targets, maturing);
-        const [dPart, timePart] = t.dateTime.split('T');
+        const [dPart, timePart] = (t.dateTime || '').split('T');
         return `
           <tr class="hover:bg-sky-50/50">
             <td class="py-3 px-2 whitespace-nowrap"><div class="font-bold">Giorno ${getDayFromStart(t.dateTime)}</div><div class="text-[11px] font-mono text-slate-500">${formatDateIT(dPart)} ${timePart?.slice(0, 5) || ''}</div></td>
@@ -2643,8 +2674,8 @@
             <td class="py-3 px-2 font-mono font-bold text-brand-700">${h !== null ? h + '%' : '-'}</td>
             <td class="py-3 px-2 text-xs">${escapeHTML(t.visualStatus || '')} ${t.notes ? '• ' + escapeHTML(t.notes) : ''}</td>
             <td class="py-3 px-2 text-right whitespace-nowrap space-x-1">
-              <button onclick="editWaterTest('${t.id}')" class="px-2 py-1 rounded-lg bg-sky-50 text-sky-900 text-xs font-semibold">Modifica</button>
-              <button onclick="deleteWaterTest('${t.id}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-semibold">Elimina</button>
+              <button type="button" onclick="editWaterTest('${escapeHTML(t.id)}')" class="px-2 py-1 rounded-lg bg-sky-50 text-sky-900 text-xs font-semibold">Modifica</button>
+              <button type="button" onclick="deleteWaterTest('${escapeHTML(t.id)}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-semibold">Elimina</button>
             </td>
           </tr>
         `;
@@ -2690,7 +2721,7 @@
       document.getElementById('maintenanceEventsList').innerHTML = list.length ? list.map(ev => `
         <div class="p-3 rounded-xl bg-sky-50/50 border border-sky-100 flex items-start justify-between gap-3">
           <div><span class="text-xs font-bold">${escapeHTML(ev.type)}</span> <span class="text-xs font-mono text-slate-500">${formatDateIT(ev.date)}</span><p class="text-xs text-slate-700 mt-1">${escapeHTML(ev.desc)}</p></div>
-          <button onclick="deleteMaintenanceEvent('${ev.id}')" class="text-xs text-slate-400 hover:text-rose-600">✕</button>
+          <button type="button" onclick="deleteMaintenanceEvent('${escapeHTML(ev.id)}')" class="text-xs text-slate-400 hover:text-rose-600">✕</button>
         </div>
       `).join('') : '<p class="text-xs text-slate-400 py-4 text-center">Nessun intervento.</p>';
     }
@@ -2977,7 +3008,7 @@
       document.getElementById('remindersContainer').innerHTML = list.map(r => `
         <div class="p-3 rounded-xl border ${r.done ? 'bg-slate-50 opacity-60' : 'bg-white border-slate-200'} flex items-start justify-between gap-3">
           <label class="flex items-start gap-2.5 cursor-pointer"><input type="checkbox" ${r.done ? 'checked' : ''} onchange="toggleReminderDone('${r.id}',${r.isCustom})" class="mt-0.5 accent-brand-600"/><div><div class="text-xs font-bold ${r.done ? 'line-through' : ''}">${escapeHTML(r.title)} <span class="font-mono text-slate-400">(${formatDateIT(r.date)})</span></div><p class="text-[11px] text-slate-500">${escapeHTML(r.desc || '')}</p></div></label>
-          ${r.isCustom ? `<button onclick="deleteCustomReminder('${r.id}')" class="text-xs text-slate-400 hover:text-rose-600">✕</button>` : ''}
+          ${r.isCustom ? `<button type="button" onclick="deleteCustomReminder('${r.id}')" class="text-xs text-slate-400 hover:text-rose-600">✕</button>` : ''}
         </div>
       `).join('');
     }
